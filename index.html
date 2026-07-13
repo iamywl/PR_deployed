@@ -5,16 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>iamywl | Systems & Infrastructure Security Portfolio</title>
   
-  <!-- Inter & JetBrains Mono Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Devicon CDN for tech stack logos -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
   <script>
@@ -83,19 +79,16 @@
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen font-sans selection:bg-brand-500/30 selection:text-slate-900 overflow-x-hidden antialiased transition-colors duration-200">
 
-  <!-- BACKGROUND DEFERENCE GRADIENTS -->
   <div class="fixed inset-0 -z-50 pointer-events-none overflow-hidden opacity-30 dark:opacity-100">
     <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-brand-600/10 blur-[130px]"></div>
     <div class="absolute top-1/3 -right-20 w-[450px] h-[450px] rounded-full bg-indigo-600/5 blur-[160px]"></div>
     <div class="absolute -bottom-40 left-1/3 w-96 h-96 rounded-full bg-emerald-600/5 blur-[130px]"></div>
   </div>
 
-  <!-- HEADER / STICKY GLASS NAVIGATION BAR -->
   <header class="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/80 dark:border-white/5 bg-white/92 dark:bg-slate-950/92 text-slate-900 dark:text-slate-100 glass-panel shadow-sm dark:shadow-none">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         
-        <!-- Brand Signature Logo -->
         <div class="flex items-center space-x-2.5 cursor-pointer" onclick="switchTab('home')">
           <div class="p-2 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-500 border border-brand-500/20">
             <i data-lucide="cpu" class="w-5 h-5"></i>
@@ -105,17 +98,22 @@
           </span>
         </div>
 
-        <!-- PC Navigation Links -->
         <nav class="hidden lg:flex items-center space-x-1">
           <button onclick="switchTab('home')" id="nav-home" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-brand-600 dark:text-brand-500 bg-brand-500/10">연구 요약</button>
           <button onclick="switchTab('projects')" id="nav-projects" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5">프로젝트</button>
           <button onclick="switchTab('hobbies')" id="nav-hobbies" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5">라이프 & 취미</button>
           <button onclick="switchTab('terminal')" id="nav-terminal" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5">시뮬레이터</button>
+          <button onclick="switchTab('game')" id="nav-game" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5">보드게임</button>
           <button onclick="switchTab('contact')" id="nav-contact" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5">연락처</button>
         </nav>
 
-        <!-- Utility Toggles -->
         <div class="flex items-center space-x-2">
+          <div class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-990 text-[11px] font-mono font-bold">
+            <i data-lucide="award" class="w-3.5 h-3.5 text-brand-500"></i>
+            <span class="text-slate-400">LV.</span>
+            <span id="header-level-val" class="text-brand-600 dark:text-brand-400">1</span>
+          </div>
+
           <a href="https://github.com/iamywl" target="_blank" rel="noopener noreferrer" 
              class="p-2.5 rounded-xl border border-slate-200 dark:border-white/5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5 transition-all tactile-btn" aria-label="GitHub Profile">
             <i data-lucide="github" class="w-5 h-5"></i>
@@ -130,9 +128,8 @@
     </div>
   </header>
 
-  <!-- MOBILE BOTTOM NAVIGATION (Adaptive Touch Target >= 48px) -->
   <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200/80 dark:border-white/5 bg-white/95 dark:bg-slate-950/92 glass-panel py-2 px-1 shadow-md">
-    <div class="grid grid-cols-5 gap-0.5 max-w-md mx-auto">
+    <div class="grid grid-cols-6 gap-0.5 max-w-md mx-auto">
       <button onclick="switchTab('home')" id="mob-home" class="flex flex-col items-center justify-center min-h-[48px] rounded-xl text-brand-600 dark:text-brand-500 bg-brand-500/10 transition-all tactile-btn">
         <i data-lucide="home" class="w-4 h-4"></i>
         <span class="text-[8px] mt-1 font-bold tracking-tight">홈</span>
@@ -149,6 +146,10 @@
         <i data-lucide="terminal" class="w-4 h-4"></i>
         <span class="text-[8px] mt-1 font-semibold tracking-tight">실행</span>
       </button>
+      <button onclick="switchTab('game')" id="mob-game" class="flex flex-col items-center justify-center min-h-[48px] rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all tactile-btn">
+        <i data-lucide="dices" class="w-4 h-4"></i>
+        <span class="text-[8px] mt-1 font-semibold tracking-tight">게임</span>
+      </button>
       <button onclick="switchTab('contact')" id="mob-contact" class="flex flex-col items-center justify-center min-h-[48px] rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all tactile-btn">
         <i data-lucide="mail" class="w-4 h-4"></i>
         <span class="text-[8px] mt-1 font-semibold tracking-tight">연락</span>
@@ -156,22 +157,17 @@
     </div>
   </div>
 
-  <!-- MAIN VIEWPORT CONTEXT CONTAINER -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-28 sm:pb-24">
 
-    <!-- ==================== HOME TAB ==================== -->
-    <div id="tab-home-content" class="tab-content space-y-16 animate-fadeIn">
+    <div id="tab-home-content" class="tab-content space-y-8 animate-fadeIn">
       
-      <!-- IT IS ME SECTION -->
       <section class="p-8 rounded-2xl border border-slate-200/80 dark:border-white/5 bg-white dark:bg-slate-900/60 shadow-sm">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <!-- Profile Selfie -->
           <div class="md:col-span-4 flex justify-center">
             <div class="relative group rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden shadow-md max-w-[200px] aspect-[1/1] bg-slate-100">
               <img src="selfi.jpeg" alt="iamywl 프로필" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%232563eb%22/><text x=%2250%25%22 y=%2255%25%22 fill=%22white%22 font-family=%22sans-serif%22 font-size=%2224%22 font-weight=%22bold%22 text-anchor=%22middle%22>IT IS ME</text></svg>'">
             </div>
           </div>
-          <!-- Profile Text Summary -->
           <div class="md:col-span-8 space-y-4">
             <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded bg-brand-500/10 text-brand-600 dark:text-brand-500 text-xs font-mono font-bold uppercase tracking-wider">
               <span>PROFILER INDEX / 001</span>
@@ -186,7 +182,78 @@
         </div>
       </section>
 
-      <!-- HERO SECTOR -->
+      <section class="p-6 rounded-2xl border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900/40 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-150 dark:border-white/5 pb-4 gap-4">
+          <div class="space-y-1">
+            <div class="inline-flex items-center space-x-2 text-xs font-mono font-bold tracking-wider text-brand-600 dark:text-brand-400 uppercase">
+              <i data-lucide="shield-check" class="w-4 h-4 text-brand-500"></i>
+              <span>Portfolio Exploration Status</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-slate-100">보안 인증 인가 등급 관리 센터</h3>
+          </div>
+          <div class="text-right">
+            <span class="text-xs font-mono font-semibold text-slate-400">Total Progress:</span>
+            <span id="dashboard-progress-pct" class="text-sm font-mono font-bold text-brand-600 dark:text-brand-400 ml-1">0%</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-4 rounded-xl border border-slate-200/60 dark:border-white/5 bg-slate-50 dark:bg-slate-950/40 space-y-3">
+            <div class="flex justify-between text-xs font-mono font-bold">
+              <span class="text-slate-500">CLEARANCE RATIO</span>
+              <span id="dashboard-level-label" class="text-brand-600 dark:text-brand-400">LEVEL 1 (훈련생)</span>
+            </div>
+            <div class="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div id="dashboard-xp-bar" class="h-full bg-brand-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex justify-between text-[10px] font-mono font-bold text-slate-400">
+              <span id="dashboard-xp-cur">0 XP</span>
+              <span id="dashboard-xp-next">40 XP</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-2 p-4 rounded-xl border border-slate-200/60 dark:border-white/5 bg-slate-50 dark:bg-slate-950/40 space-y-2">
+            <span class="text-[11px] font-mono font-bold text-slate-400 block uppercase tracking-wider">UNLOCKED ARCHIVE BADGES</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div id="badge-init" class="p-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900 flex items-center space-x-2 opacity-40 transition-opacity">
+                <i data-lucide="door-open" class="w-4 h-4 text-slate-400 badge-icon"></i>
+                <span class="text-[10px] font-mono font-bold truncate">최초 접속자</span>
+              </div>
+              <div id="badge-projects" class="p-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900 flex items-center space-x-2 opacity-40 transition-opacity">
+                <i data-lucide="binary" class="w-4 h-4 text-slate-400 badge-icon"></i>
+                <span class="text-[10px] font-mono font-bold truncate">코드 분석가</span>
+              </div>
+              <div id="badge-hobbies" class="p-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900 flex items-center space-x-2 opacity-40 transition-opacity">
+                <i data-lucide="compass" class="w-4 h-4 text-slate-400 badge-icon"></i>
+                <span class="text-[10px] font-mono font-bold truncate">라이프 탐험가</span>
+              </div>
+              <div id="badge-mitigate" class="p-2 rounded-lg border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900 flex items-center space-x-2 opacity-40 transition-opacity">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-slate-400 badge-icon"></i>
+                <span class="text-[10px] font-mono font-bold truncate">커널 가드</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="quiz-panel" class="p-4 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-950/20 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 flex items-center space-x-1">
+              <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+              <span>Kernel Architecture Verification Quiz (+50 XP)</span>
+            </span>
+            <span id="quiz-status-badge" class="text-[9px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 border border-amber-500/20">UNSOLVED</span>
+          </div>
+          <div class="text-xs font-semibold text-slate-800 dark:text-slate-200 break-keep">
+            Q) 리눅스 커널 소스코드를 직접 수정하거나 오버헤드가 큰 가로채기(ptrace) 방식 대신, 커널 공간 내 런타임 이벤트를 고성능 가상머신 구조로 동적 추적하기 위해 본 연구원이 활용한 핵심 프레임워크는 무엇입니까?
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <button onclick="submitQuizAnswer(1)" class="min-h-[38px] px-3 text-left font-mono text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-150 tactile-btn">1) Netfilter / iptables</button>
+            <button onclick="submitQuizAnswer(2)" class="min-h-[38px] px-3 text-left font-mono text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-150 tactile-btn">2) eBPF (Extended Berkeley Packet Filter)</button>
+            <button onclick="submitQuizAnswer(3)" class="min-h-[38px] px-3 text-left font-mono text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-150 tactile-btn">3) Linux Auditd Daemon</button>
+          </div>
+        </div>
+      </section>
+
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full text-xs font-mono tracking-wider uppercase border border-brand-500/20 bg-brand-500/10 text-brand-600 dark:text-brand-500 font-bold">
@@ -247,7 +314,6 @@
       </section>
     </div>
 
-    <!-- ==================== NEW TAB: PROJECTS (ebpf_NSR, IaC_apple_silicon, Middleware_Hello) ==================== -->
     <div id="tab-projects-content" class="tab-content space-y-12 animate-fadeIn hidden">
       <div class="border-b border-slate-200 dark:border-white/5 pb-5">
         <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-mono tracking-wider uppercase bg-brand-500/10 text-brand-600 dark:text-brand-500 font-bold mb-3">
@@ -259,10 +325,8 @@
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 font-semibold">실제 문제를 정의하고, 오픈소스 기술 융합과 코드를 통해 구현한 핵심 프로젝트 요약</p>
       </div>
 
-      <!-- PROJECT GRID SYSTEM -->
       <div class="space-y-12">
         
-        <!-- PROJECT 1: ebpf_NSR -->
         <div class="p-8 rounded-2xl border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900/60 shadow-sm space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center space-x-3">
@@ -280,7 +344,6 @@
             </a>
           </div>
 
-          <!-- Analysis Block -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
             <div class="space-y-3">
               <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center space-x-1 font-mono">
@@ -304,7 +367,6 @@
             </div>
           </div>
 
-          <!-- Icons Tech stack -->
           <div class="pt-4 border-t border-slate-100 dark:border-white/5">
             <span class="text-[11px] font-bold text-slate-400 block mb-2 uppercase font-mono">INTEGRATED TECH STACKS</span>
             <div class="flex flex-wrap gap-4 items-center">
@@ -316,7 +378,6 @@
           </div>
         </div>
 
-        <!-- PROJECT 2: IaC_apple_silicon -->
         <div class="p-8 rounded-2xl border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900/60 shadow-sm space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center space-x-3">
@@ -339,7 +400,6 @@
             고성능 M-series CPU 코어 자원과 하이퍼바이저 가속 레이어를 Tart 가상 머신 드라이버 및 선언식 코드 모델과 조율하여 전체 로컬 가상 DevOps 인프라 환경 구축을 원격 스크립트로 완전 자동화했습니다.
           </p>
 
-          <!-- Icons Tech stack -->
           <div class="pt-4 border-t border-slate-100 dark:border-white/5">
             <span class="text-[11px] font-bold text-slate-400 block mb-2 uppercase font-mono">INTEGRATED TECH STACKS</span>
             <div class="flex flex-wrap gap-4 items-center">
@@ -351,7 +411,6 @@
           </div>
         </div>
 
-        <!-- PROJECT 3: Middleware_Hello -->
         <div class="p-8 rounded-2xl border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900/60 shadow-sm space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center space-x-3">
@@ -375,12 +434,11 @@
             <p class="text-xs text-slate-600 dark:text-slate-400 font-medium">단 한 줄의 명령어로 이중화 WAS 아키텍처, 실시간 APM, SSO 토큰 서버, HTTPS 암호화 인프라 전체를 일체형 프로비저닝합니다.</p>
           </div>
 
-          <!-- Description and Comparative Matrix -->
           <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pt-2">
             <div class="md:col-span-7 space-y-4">
               <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider font-mono">실제 기업 운영 환경과 동일한 3-Tier 아키텍처</h4>
               <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
-                Nginx 리버스 프록시와 SSL Termination을 기반으로 클라이언트의 인바운드 암호화 통신을 받고, 백엔드 Tomcat 2대로 Round Robin 이중화 로드밸런싱을 수행합니다. 데이터 영속성을 갖춘 MySQL DB와 세션을 암호화하는 Keycloak SSO(OIDC 연동) 통합으로 완벽한 안전성을 꾀했습니다.
+                Nginx 리버스 프록시와 SSL Termination을 기반으로 클라이언트의 인바운드 암호화 통신을 받고, 백엔드 Tomcat 2대로 Round Robin 이중화 로드밸랜싱을 수행합니다. 데이터 영속성을 갖춘 MySQL DB와 세션을 암호화하는 Keycloak SSO(OIDC 연동) 통합으로 완벽한 안전성을 꾀했습니다.
               </p>
             </div>
             
@@ -392,7 +450,6 @@
             </div>
           </div>
 
-          <!-- Full Tech stack grid devicons -->
           <div class="pt-4 border-t border-slate-100 dark:border-white/5 space-y-3">
             <span class="text-[11px] font-bold text-slate-400 block uppercase font-mono">INTEGRATED MIDDLEWARE COMPONENT TECH STACKS</span>
             
@@ -428,7 +485,6 @@
       </div>
     </div>
 
-    <!-- ==================== HOBBIES & LIFESTYLE TAB (CINEMATIC EXPANDED DECK) ==================== -->
     <div id="tab-hobbies-content" class="tab-content space-y-12 animate-fadeIn hidden">
       <div class="border-b border-slate-200 dark:border-white/5 pb-5">
         <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-mono tracking-wider uppercase bg-purple-500/10 text-purple-600 dark:text-purple-400 font-bold mb-3">
@@ -443,16 +499,13 @@
         </p>
       </div>
 
-      <!-- PPT MASTER FULL REAL-ESTATE PRESENTATION FRAME -->
       <div class="relative w-full max-w-7xl mx-auto border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900/90 rounded-2xl overflow-hidden shadow-lg">
         
-        <!-- SLIDE TRACKER TOP HEADER BAR -->
         <div class="px-6 py-4.5 border-b border-slate-200 dark:border-white/5 flex items-center justify-between bg-slate-50/50 dark:bg-slate-950/50">
           <div class="flex items-center space-x-2">
             <span class="w-2.5 h-2.5 rounded-full bg-purple-600 inline-block animate-pulse"></span>
             <span class="text-xs font-mono font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest" id="ppt-slide-tag">YOUTUBE MUSIC RECAP</span>
             
-            <!-- Real-time dynamic Aspect Ratio badge -->
             <span id="aspect-ratio-badge" class="ml-3 text-[9px] font-mono font-bold bg-purple-500/10 text-purple-600 px-2 py-0.5 rounded border border-purple-500/20">DETECTOR: STANDBY</span>
           </div>
           <div class="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20" id="ppt-slide-index">
@@ -460,13 +513,10 @@
           </div>
         </div>
 
-        <!-- GIANT SLIDE MAIN AREA (ENHANCED LAYOUT RATIOS: 50/50 SPLIT AND HIGH-SCALE IMAGES) -->
         <div class="p-6 sm:p-12 min-h-[520px] flex items-center bg-white dark:bg-slate-950/20">
           
-          <!-- SLIDE 1: MUSIC GENRE (HANRORO INCIDENT) -->
           <div id="hobby-slide-0" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn">
             <div class="md:col-span-6 flex justify-center">
-              <!-- Enlarged wrapper constraints allowing max portrait width up to 380px -->
               <div class="img-wrapper relative group rounded-xl border border-slate-300 dark:border-white/10 overflow-hidden shadow-lg w-full max-w-[380px] aspect-[4/7] bg-slate-950 flex items-center justify-center">
                 <img src="recap_category.jpg" alt="최애 장르" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onload="detectAndClassifyAspect(this)" onerror="handleMusicImageError(this, 'genre')">
                 <div class="absolute bottom-2.5 left-2.5 bg-white/95 dark:bg-slate-950/80 backdrop-blur-md px-2 py-1 rounded text-[9px] font-mono font-bold text-purple-600 dark:text-purple-400 border border-slate-300 dark:border-white/5">recap_category.jpg</div>
@@ -486,7 +536,6 @@
             </div>
           </div>
 
-          <!-- SLIDE 2: HIDDEN GEM ARTISTS -->
           <div id="hobby-slide-1" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
             <div class="md:col-span-6 flex justify-center">
               <div class="img-wrapper relative group rounded-xl border border-slate-300 dark:border-white/10 overflow-hidden shadow-lg w-full max-w-[380px] aspect-[4/7] bg-slate-950 flex items-center justify-center">
@@ -504,7 +553,6 @@
                 전 피겨선수 출신인 아티스트 '신지훈'의 맑고 쫀쫀한 가창(대표곡: 자유비행)을 깊이 사랑하고, 인디 밴드 2.10.4.1과 하현상을 좋아합니다. 비록 최근에는 새로운 인디 발굴에 열을 올리느라 빈도가 조금 줄었지만, 언제나 마음속 첫 페이지를 장식하는 원석들입니다.
               </p>
               
-              <!-- Mini player widget inside canvas -->
               <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-white/5 space-y-3 max-w-sm">
                 <div class="flex items-center justify-between">
                   <span class="text-[9px] font-mono text-purple-600 dark:text-purple-400 uppercase tracking-wider font-bold">MOCK AUDIOS</span>
@@ -526,7 +574,6 @@
             </div>
           </div>
 
-          <!-- SLIDE 3: UNIVERSITY BANDS -->
           <div id="hobby-slide-2" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
             <div class="md:col-span-6 flex justify-center">
               <div class="img-wrapper relative group rounded-xl border border-slate-300 dark:border-white/10 overflow-hidden shadow-lg w-full max-w-[380px] aspect-[4/7] bg-slate-950 flex items-center justify-center">
@@ -552,10 +599,8 @@
             </div>
           </div>
 
-          <!-- SLIDE 4: SOLO TRAVEL & JEJU SCENERY -->
           <div id="hobby-slide-3" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
             <div class="md:col-span-6 flex justify-center">
-              <!-- Enlarged Dual Image Grid from max-w-[280px] to max-w-md -->
               <div class="grid grid-cols-2 gap-3 w-full max-w-md">
                 <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
                   <img src="tour_self.jpeg" alt="혼자 여행" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackTravel(this, 'self')">
@@ -576,27 +621,21 @@
             </div>
           </div>
 
-          <!-- SLIDE 5: ANIME MANIA (OTAKU LIFE) -->
           <div id="hobby-slide-4" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
             <div class="md:col-span-6 flex justify-center">
-              <!-- Enlarged Dual Image Grid to max-w-md -->
               <div class="grid grid-cols-2 gap-3 w-full max-w-md">
                 <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
                   <img src="shibuya.png" alt="지옥락" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackAnime(this, 'shibuya')">
                 </div>
-
                 <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
                   <img src="harrypotter.png" alt="포터" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackAnime(this, 'potter')">
                 </div>
-
                 <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
                   <img src="gojo.jpeg" alt="고조" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackAnime(this, 'gojo')">
                 </div>
-
                 <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
                   <img src="geto.jpeg" alt="게토" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackAnime(this, 'geto')">
                 </div>
-
               </div>
             </div>
             <div class="md:col-span-6 space-y-6">
@@ -610,7 +649,6 @@
             </div>
           </div>
 
-          <!-- SLIDE 6: THE MACHINE reflecting ME -->
           <div id="hobby-slide-5" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
             <div class="md:col-span-6 flex justify-center">
               <div class="img-wrapper relative group rounded-xl border border-slate-300 dark:border-white/10 overflow-hidden shadow-lg w-full max-w-[380px] aspect-[4/7] bg-slate-950 flex items-center justify-center">
@@ -629,7 +667,6 @@
             </div>
           </div>
 
-          <!-- SLIDE 7: DRIVING EVOLUTION -->
           <div id="hobby-slide-6" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
             <div class="md:col-span-6 flex justify-center">
               <div class="img-wrapper relative group rounded-xl border border-slate-300 dark:border-white/10 overflow-hidden shadow-lg w-full max-w-[380px] aspect-[4/7] bg-slate-950 flex items-center justify-center">
@@ -649,10 +686,8 @@
             </div>
           </div>
 
-          <!-- SLIDE 8: BASEBALL HERO -->
           <div id="hobby-slide-7" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
             <div class="md:col-span-6 flex justify-center flex-col items-center space-y-3">
-              <!-- Enlarged Baseball Multi Grid from max-w-[300px] to max-w-xl -->
               <div class="grid grid-cols-3 gap-2 w-full max-w-xl">
                 <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
                   <img src="baseball_diaze.jpeg" alt="선수와 셀카" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackBaseball(this, 'selfie')">
@@ -678,10 +713,8 @@
             </div>
           </div>
 
-          <!-- SLIDE 9: THEATER -->
           <div id="hobby-slide-8" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
             <div class="md:col-span-6 flex justify-center">
-              <!-- Enlarged Dual Image Grid to max-w-md -->
               <div class="grid grid-cols-2 gap-3 w-full max-w-md">
                 <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
                   <img src="theater.jpeg" alt="연극 1" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackTheater(this, 1)">
@@ -705,15 +738,9 @@
 
         </div>
 
-        <!-- PPT FOOTER CONTROL NAVIGATION BAR -->
         <div class="px-6 py-5 border-t border-slate-200 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-950/40">
-          
-          <!-- Slider Navigation Dots (PPT Indicator) -->
           <div class="flex items-center space-x-2.5 order-2 sm:order-1" id="ppt-dots-container">
-            <!-- Programmatically initialized below -->
-          </div>
-
-          <!-- Tactile Prev/Next Actions (>= 44px for warm precisions touch controls) -->
+            </div>
           <div class="flex items-center space-x-3 order-1 sm:order-2">
             <button onclick="prevHobbySlide()" class="flex items-center justify-center min-w-[52px] min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-all tactile-btn" aria-label="Previous Slide">
               <i data-lucide="chevron-left" class="w-4.5 h-4.5"></i>
@@ -722,13 +749,11 @@
               <i data-lucide="chevron-right" class="w-4.5 h-4.5"></i>
             </button>
           </div>
-
         </div>
 
       </div>
     </div>
 
-    <!-- ==================== NEW eBPF SECURITY CONTROL CENTER TERMINAL TAB ==================== -->
     <div id="tab-terminal-content" class="tab-content space-y-8 animate-fadeIn hidden">
       <div class="border-b border-slate-200 dark:border-white/5 pb-5">
         <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-mono tracking-wider uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold mb-3">
@@ -742,7 +767,6 @@
         </p>
       </div>
 
-      <!-- NEWLY ADDED REAL-TIME METRICS STATUS PANEL ROW -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-white/5 flex items-center space-x-3 shadow-sm dark:shadow-none">
           <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
@@ -774,7 +798,6 @@
         </div>
       </div>
 
-      <!-- NEWLY ADDED INTERACTIVE ATTACK RANGE PANEL -->
       <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm dark:shadow-none space-y-4">
         <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center space-x-1.5">
           <i data-lucide="swords" class="w-4 h-4 text-rose-500 animate-bounce"></i>
@@ -782,7 +805,7 @@
         </h3>
         
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <button onclick="triggerAttack('dirty_cow')" class="min-h-[46px] px-4 py-2.5 bg-rose-600 hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-600 text-white text-xs font-bold rounded-xl flex items-center justify-center space-x-2 shadow-md hover:shadow-lg transition-all transform active:scale-95 tactile-btn">
+          <button onclick="triggerAttack('dirty_cow')" class="min-h-[46px] px-4 py-2.5 bg-rose-600 hover:bg-rose-700 dark:bg-rose-50 dark:hover:bg-rose-600 text-white text-xs font-bold rounded-xl flex items-center justify-center space-x-2 shadow-md hover:shadow-lg transition-all transform active:scale-95 tactile-btn">
             <i data-lucide="flame" class="w-4 h-4 animate-pulse"></i>
             <span>Dirty COW (권한 상승)</span>
           </button>
@@ -796,12 +819,11 @@
           </button>
           <button onclick="triggerAttack('normal')" class="min-h-[46px] px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white text-xs font-bold rounded-xl flex items-center justify-center space-x-2 shadow-md hover:shadow-lg transition-all transform active:scale-95 tactile-btn">
             <i data-lucide="activity" class="w-4 h-4"></i>
-            <span>정상 시스템 트래픽 시뮬레이션</span>
+            <span>정상 시스템 트래фик 시뮬레이션</span>
           </button>
         </div>
       </div>
 
-      <!-- MAIN SANDBOX WORKSPACE -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5 space-y-4">
           <div class="flex items-center justify-between">
@@ -814,9 +836,7 @@
             </button>
           </div>
 
-          <!-- Sandbox Display Frame -->
           <div class="rounded-xl border border-slate-300 dark:border-white/5 shadow-2xl overflow-hidden bg-slate-950">
-            <!-- Header bar -->
             <div class="px-4 py-2 border-b border-slate-800 dark:border-white/5 bg-slate-900/80 flex items-center space-x-1.5">
               <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block animate-pulse"></span>
               <span class="w-2.5 h-2.5 rounded-full bg-yellow-500 inline-block"></span>
@@ -824,20 +844,17 @@
               <span class="text-[10px] font-mono ml-2 text-slate-500 font-bold">shell@iamywl-node1:~</span>
             </div>
 
-            <!-- Terminal Area -->
             <div id="terminal-history" class="p-4 h-96 overflow-y-auto font-mono text-[11px] sm:text-xs space-y-2 select-text text-slate-200 bg-slate-950">
               <div class="text-slate-400 font-bold">System initialized. Welcome to iamywl Kernel Security Portfolio CLI v1.2.0.</div>
               <div class="text-slate-500 font-medium">Type "help" to view available system commands.</div>
             </div>
 
-            <!-- Terminal Form -->
             <form id="terminal-form" onsubmit="executeTerminalCommand(event)" class="border-t border-slate-800 flex items-center p-3 bg-slate-950">
               <span class="text-brand-500 font-mono font-bold mr-2 text-xs">$</span>
               <input id="terminal-input" type="text" autocomplete="off" placeholder="Type 'help'..." class="bg-transparent focus:outline-none flex-grow text-xs font-mono text-slate-100 placeholder-slate-600" />
             </form>
           </div>
 
-          <!-- Helper Tips -->
           <div class="p-4 rounded-xl border border-slate-200 dark:border-white/5 text-xs font-medium space-y-1.5 bg-slate-100/50 dark:bg-white/[0.01] text-slate-600 dark:text-slate-400">
             <strong class="text-slate-900 dark:text-slate-200 font-bold">💡 터미널 조작 가이드:</strong>
             <ul class="list-disc list-inside space-y-1 pl-1 text-[11px] font-semibold leading-relaxed">
@@ -858,7 +875,6 @@
             </div>
           </div>
 
-          <!-- NEW REAL-TIME AUDIT NOTIFICATION BANNER -->
           <div id="sim-alert-banner" class="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 flex items-center justify-between transition-all duration-300 shadow-sm">
             <div class="flex items-center space-x-3">
               <div id="sim-alert-icon" class="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
@@ -872,7 +888,6 @@
             <span class="text-[10px] font-mono font-bold animate-pulse text-emerald-600 dark:text-emerald-400" id="sim-alert-status">GUARD ACTIVE</span>
           </div>
 
-          <!-- Log Box Container -->
           <div class="rounded-xl border border-slate-300 dark:border-white/5 overflow-hidden shadow-2xl bg-slate-950">
             <div id="trace-log-stream" class="p-4 h-[350px] overflow-y-auto font-mono text-[11px] space-y-2 bg-slate-950/60 text-slate-400">
               <div class="flex flex-col items-center justify-center h-full text-slate-500 space-y-2 py-20 text-center">
@@ -884,7 +899,6 @@
             </div>
           </div>
 
-          <!-- Metrics bar -->
           <div class="flex items-center justify-between text-[11px] text-slate-500 font-mono font-bold">
             <span>Buffer status: <span id="log-count-val">0</span>/100 logs</span>
             <span id="streaming-badge" class="hidden items-center space-x-1.5 text-emerald-600 dark:text-emerald-400 font-bold">
@@ -896,7 +910,71 @@
       </div>
     </div>
 
-    <!-- ==================== CONTACT TAB ==================== -->
+    <div id="tab-game-content" class="tab-content space-y-8 animate-fadeIn hidden">
+      <div class="border-b border-slate-200 dark:border-white/5 pb-5">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-mono tracking-wider uppercase bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold mb-3">
+          <span>Algorithmic Tile Combination Game</span>
+        </div>
+        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 break-keep">
+          Crypto Tile Combinator — <span class="text-brand-600 dark:text-brand-500">루미큐브 엔진 시뮬레이터</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 font-semibold">
+          지정된 규칙에 맞춰 그룹(동일 숫자, 다른 색상 $\ge 3$개) 혹은 런(동일 색상, 연속된 숫자 $\ge 3$개) 조합을 완성해 타일을 필드에서 소거하십시오. 3개 세트 검증 통과 시 특별 경험치를 부여합니다.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-white/5 space-y-4">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-mono font-bold text-slate-400">GAME STATUS</span>
+            <span id="game-status-clear" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 border border-amber-500/20">PROGRESSING</span>
+          </div>
+          <div class="border-t border-slate-100 dark:border-white/5 pt-3 space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-500">소거 완료한 세트 개수:</span>
+              <span id="game-cleared-sets" class="font-bold text-slate-900 dark:text-slate-100 font-mono">0 / 3 Sets</span>
+            </div>
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-500">현재 선택된 타일 개수:</span>
+              <span id="game-selected-count" class="font-bold text-brand-600 dark:text-brand-400 font-mono">0 개</span>
+            </div>
+          </div>
+
+          <div id="game-feedback-box" class="p-4 rounded-xl text-xs font-medium border border-blue-500/20 bg-blue-500/5 text-blue-600 dark:text-blue-400 break-keep">
+            타일을 클릭하여 선택하십시오. 최소 3개 이상 선택 후 조합 검증 단추를 누르면 조합 유효성 판정이 수행됩니다.
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <button onclick="submitRummikubSet()" class="w-full min-h-[44px] bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow transition-all tactile-btn">
+              조합 검증 및 세트 제출
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="resetTileSelection()" class="min-h-[40px] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 transition-all tactile-btn">
+                선택 초기화
+              </button>
+              <button onclick="drawNewTile()" class="min-h-[40px] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 transition-all tactile-btn">
+                새 타일 추가
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 bg-white dark:bg-slate-900/60 p-6 rounded-2xl border border-slate-200 dark:border-white/5 space-y-4">
+          <span class="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider block">Your Encryption Tile Deck</span>
+          <div id="rummikub-tile-container" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-3 min-h-[160px] p-4 rounded-xl border border-dashed border-slate-200 dark:border-white/5 bg-slate-50/50 dark:bg-slate-950/20">
+            </div>
+          
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-white/5 text-[11px] font-medium space-y-1.5 text-slate-500 bg-slate-50/50 dark:bg-slate-950/10 leading-relaxed">
+            <strong class="text-slate-800 dark:text-slate-200 block font-bold">💡 조합 공식 가이드:</strong>
+            <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-400 font-semibold">
+              <li><strong class="text-brand-600 dark:text-brand-400">그룹 (Group)</strong>: 숫자가 모두 동일하고, 색상은 중복 없이 전부 다르게 구성 (예: 빨강 7 + 노랑 7 + 보라 7)</li>
+              <li><strong class="text-purple-600 dark:text-purple-400">런 (Run)</strong>: 색상이 모두 일치하며, 숫자가 중간에 끊김 없이 연속적으로 배열 (예: 파랑 4 + 파랑 5 + 파랑 6)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div id="tab-contact-content" class="tab-content space-y-12 animate-fadeIn max-w-4xl mx-auto hidden">
       <div class="border-b border-slate-200 dark:border-white/5 pb-5 text-center">
         <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 break-keep">
@@ -919,8 +997,323 @@
   </footer>
 
   <script>
-    // Tab List routing declaration
-    const navIds = ['home', 'projects', 'hobbies', 'terminal', 'contact'];
+    // ==================== GAMIFICATION STATE ENGINE ====================
+    let gamificationState = {
+      xp: 0,
+      level: 1,
+      visitedTabs: [],
+      viewedSlides: [],
+      triggeredAttacks: [],
+      quizSolved: false,
+      gameWon: false
+    };
+
+    const XP_RULES = {
+      TAB_VISIT: 10,
+      SLIDE_VIEW: 5,
+      ATTACK_TRIGGER: 15,
+      QUIZ_RESOLVE: 50,
+      GAME_WIN: 40
+    };
+
+    function loadGamificationState() {
+      const stored = localStorage.getItem('iamywl_portfolio_state');
+      if (stored) {
+        try {
+          gamificationState = JSON.parse(stored);
+          if(!Array.isArray(gamificationState.visitedTabs)) gamificationState.visitedTabs = [];
+          if(!Array.isArray(gamificationState.viewedSlides)) gamificationState.viewedSlides = [];
+          if(!Array.isArray(gamificationState.triggeredAttacks)) gamificationState.triggeredAttacks = [];
+        } catch(e) {
+          console.error("State parse error, fallback to initial state.", e);
+        }
+      }
+      awardXP('visitedTabs', 'home', XP_RULES.TAB_VISIT);
+      updateGamificationUI();
+    }
+
+    function saveGamificationState() {
+      localStorage.setItem('iamywl_portfolio_state', JSON.stringify(gamificationState));
+    }
+
+    function awardXP(type, identifier, amount) {
+      if (!gamificationState[type].includes(identifier)) {
+        gamificationState[type].push(identifier);
+        gamificationState.xp += amount;
+        evaluateLevel();
+        saveGamificationState();
+        updateGamificationUI();
+      }
+    }
+
+    function evaluateLevel() {
+      const xp = gamificationState.xp;
+      if (xp >= 240) gamificationState.level = 4;
+      else if (xp >= 120) gamificationState.level = 3;
+      else if (xp >= 50) gamificationState.level = 2;
+      else gamificationState.level = 1;
+    }
+
+    function updateGamificationUI() {
+      const xp = gamificationState.xp;
+      const lvl = gamificationState.level;
+      
+      let lvlLabel = "LEVEL 1 (훈련생)";
+      let nextLvlXp = 50;
+      let prevLvlXp = 0;
+
+      if (lvl === 2) { lvlLabel = "LEVEL 2 (정예요원)"; prevLvlXp = 50; nextLvlXp = 120; }
+      else if (lvl === 3) { lvlLabel = "LEVEL 3 (전문 분석관)"; prevLvlXp = 120; nextLvlXp = 240; }
+      else if (lvl === 4) { lvlLabel = "LEVEL 4 (수석 분석관)"; prevLvlXp = 240; nextLvlXp = 240; }
+
+      let pct = lvl === 4 ? 100 : Math.floor(((xp - prevLvlXp) / (nextLvlXp - prevLvlXp)) * 100);
+      pct = Math.max(0, Math.min(100, pct));
+
+      const headerLvl = document.getElementById('header-level-val');
+      const dashLabel = document.getElementById('dashboard-level-label');
+      const dashXpBar = document.getElementById('dashboard-xp-bar');
+      const dashXpCur = document.getElementById('dashboard-xp-cur');
+      const dashXpNext = document.getElementById('dashboard-xp-next');
+      const dashProgressPct = document.getElementById('dashboard-progress-pct');
+
+      if(headerLvl) headerLvl.innerText = lvl;
+      if(dashLabel) dashLabel.innerText = lvlLabel;
+      if(dashXpBar) dashXpBar.style.width = `${pct}%`;
+      if(dashXpCur) dashXpCur.innerText = `${xp} XP`;
+      if(dashXpNext) dashXpNext.innerText = lvl === 4 ? "MAX LEVEL" : `${nextLvlXp} XP`;
+      
+      const totalItems = 1 + 6 + 9 + 3 + 1 + 1; // home, tabs(6), slides(9), attacks(3), quiz(1), gameWin(1)
+      const currentExplored = 1 + gamificationState.visitedTabs.length + gamificationState.viewedSlides.length + gamificationState.triggeredAttacks.length + (gamificationState.quizSolved ? 1 : 0) + (gamificationState.gameWon ? 1 : 0);
+      const totalExplorePct = Math.min(100, Math.floor((currentExplored / totalItems) * 100));
+      if(dashProgressPct) dashProgressPct.innerText = `${totalExplorePct}%`;
+
+      updateBadgeUI('badge-init', true);
+      updateBadgeUI('badge-projects', gamificationState.visitedTabs.includes('projects'));
+      updateBadgeUI('badge-hobbies', gamificationState.viewedSlides.length >= 5);
+      updateBadgeUI('badge-mitigate', gamificationState.triggeredAttacks.includes('dirty_cow') && gamificationState.triggeredAttacks.includes('heap_spray') && gamificationState.triggeredAttacks.includes('oob'));
+
+      const quizBadge = document.getElementById('quiz-status-badge');
+      if (gamificationState.quizSolved && quizBadge) {
+        quizBadge.innerText = "VERIFIED";
+        quizBadge.className = "text-[9px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 border border-emerald-500/20";
+        document.querySelectorAll('#quiz-panel button').forEach(b => b.disabled = true);
+      }
+
+      const gameClearBadge = document.getElementById('game-status-clear');
+      if (gamificationState.gameWon && gameClearBadge) {
+        gameClearBadge.innerText = "ALL SETS CLEARED";
+        gameClearBadge.className = "text-xs font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 border border-emerald-500/20";
+      }
+    }
+
+    function updateBadgeUI(badgeId, isUnlocked) {
+      const el = document.getElementById(badgeId);
+      if (!el) return;
+      if (isUnlocked) {
+        el.classList.remove('opacity-40');
+        el.classList.add('border-brand-500/30', 'bg-brand-500/5', 'text-brand-600', 'dark:text-brand-400');
+        const icon = el.querySelector('.badge-icon');
+        if (icon) icon.classList.replace('text-slate-400', 'text-brand-500');
+      }
+    }
+
+    function submitQuizAnswer(selectedOption) {
+      if (gamificationState.quizSolved) return;
+      if (selectedOption === 2) {
+        gamificationState.quizSolved = true;
+        gamificationState.xp += XP_RULES.QUIZ_RESOLVE;
+        evaluateLevel();
+        saveGamificationState();
+        updateGamificationUI();
+        alert("정답입니다! 커널 검증 결과 무결성이 입증되었습니다. (+50 XP 획득)");
+      } else {
+        alert("오답입니다. 커널 분석 사상을 다시 검토해 보십시오.");
+      }
+    }
+
+    // ==================== RUMMIKUB LITE GAME ENGINE (NEW) ====================
+    let gameTiles = [];
+    let selectedTileIds = [];
+    let clearedSetsCount = 0;
+    const tileColors = ['red', 'blue', 'yellow', 'purple'];
+    const colorClasses = {
+      red: 'text-red-600 dark:text-red-400 border-red-300 dark:border-red-900 bg-red-50/50 dark:bg-red-950/20',
+      blue: 'text-blue-600 dark:text-blue-400 border-blue-300 dark:border-blue-900 bg-blue-50/50 dark:bg-blue-950/20',
+      yellow: 'text-amber-500 dark:text-amber-400 border-amber-300 dark:border-amber-900 bg-amber-50/50 dark:bg-amber-950/20',
+      purple: 'text-purple-600 dark:text-purple-400 border-purple-300 dark:border-purple-900 bg-purple-50/50 dark:bg-purple-950/20'
+    };
+
+    function initRummikubGame() {
+      gameTiles = [];
+      selectedTileIds = [];
+      clearedSetsCount = 0;
+      
+      // Generate initial pool of tiles (10 items)
+      for (let i = 0; i < 10; i++) {
+        gameTiles.push({
+          id: i,
+          num: Math.floor(Math.random() * 13) + 1,
+          color: tileColors[Math.floor(Math.random() * tileColors.length)]
+        });
+      }
+      renderGameTiles();
+      updateGameDashboard();
+    }
+
+    function renderGameTiles() {
+      const container = document.getElementById('rummikub-tile-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      gameTiles.forEach(tile => {
+        const isSelected = selectedTileIds.includes(tile.id);
+        const btn = document.createElement('button');
+        btn.onclick = () => toggleSelectTile(tile.id);
+        btn.className = `p-4 rounded-xl border-2 text-center font-mono font-bold text-lg flex flex-col items-center justify-center transition-all ${colorClasses[tile.color]} ${isSelected ? 'ring-4 ring-brand-500 scale-95 border-brand-500' : 'hover:scale-105'}`;
+        btn.innerHTML = `
+          <span class="text-xs uppercase opacity-60 text-[8px] font-sans">${tile.color}</span>
+          <span>${tile.num}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function toggleSelectTile(id) {
+      const idx = selectedTileIds.indexOf(id);
+      if (idx > -1) {
+        selectedTileIds.splice(idx, 1);
+      } else {
+        selectedTileIds.push(id);
+      }
+      renderGameTiles();
+      updateGameDashboard();
+    }
+
+    function updateGameDashboard() {
+      const selCountEl = document.getElementById('game-selected-count');
+      const clearedEl = document.getElementById('game-cleared-sets');
+      if (selCountEl) selCountEl.innerText = `${selectedTileIds.length} 개`;
+      if (clearedEl) clearedEl.innerText = `${clearedSetsCount} / 3 Sets`;
+    }
+
+    function resetTileSelection() {
+      selectedTileIds = [];
+      renderGameTiles();
+      updateGameDashboard();
+      setGameFeedback("선택된 타일이 초기화되었습니다.", "blue");
+    }
+
+    function drawNewTile() {
+      if (gameTiles.length >= 14) {
+        setGameFeedback("타일 덱 용량이 초과되었습니다. 기존 타일을 조합해 소거하십시오.", "red");
+        return;
+      }
+      const newId = gameTiles.length ? Math.max(...gameTiles.map(t => t.id)) + 1 : 0;
+      gameTiles.push({
+        id: newId,
+        num: Math.floor(Math.random() * 13) + 1,
+        color: tileColors[Math.floor(Math.random() * tileColors.length)]
+      });
+      renderGameTiles();
+      setGameFeedback("풀에서 새로운 암호화 타일을 1개 드로우했습니다.", "blue");
+    }
+
+    function setGameFeedback(msg, type) {
+      const box = document.getElementById('game-feedback-box');
+      if (!box) return;
+      box.innerText = msg;
+      if (type === 'red') {
+        box.className = "p-4 rounded-xl text-xs font-medium border border-rose-500/20 bg-rose-500/5 text-rose-600 dark:text-rose-400 break-keep";
+      } else if (type === 'green') {
+        box.className = "p-4 rounded-xl text-xs font-medium border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 break-keep";
+      } else {
+        box.className = "p-4 rounded-xl text-xs font-medium border border-blue-500/20 bg-blue-500/5 text-blue-600 dark:text-blue-400 break-keep";
+      }
+    }
+
+    function submitRummikubSet() {
+      if (selectedTileIds.length < 3) {
+        setGameFeedback("오류: 조합을 구성하려면 최소 3개 이상의 타일을 선택해야 합니다.", "red");
+        return;
+      }
+
+      const selectedTiles = gameTiles.filter(t => selectedTileIds.includes(t.id));
+      
+      // Verification logic: 1. Group Check (Same Num, Different Color)
+      const targetNum = selectedTiles[0].num;
+      const isGroup = selectedTiles.every(t => t.num === targetNum);
+      if (isGroup) {
+        const colors = selectedTiles.map(t => t.color);
+        const uniqueColors = new Set(colors);
+        if (uniqueColors.size === selectedTiles.length) {
+          executeSetClear(`유효 그룹 검증 성공 (숫자 ${targetNum} 조합)`);
+          return;
+        } else {
+          setGameFeedback("검증 실패: 그룹 조합은 동일한 숫자의 중복 없는 색상으로만 구성되어야 합니다.", "red");
+          return;
+        }
+      }
+
+      // Verification logic: 2. Run Check (Same Color, Consecutive Numbers)
+      const targetColor = selectedTiles[0].color;
+      const isSameColor = selectedTiles.every(t => t.color === targetColor);
+      if (isSameColor) {
+        const sortedNums = selectedTiles.map(t => t.num).sort((a, b) => a - b);
+        let isConsecutive = true;
+        for (let i = 1; i < sortedNums.length; i++) {
+          if (sortedNums[i] - sortedNums[i-1] !== 1) {
+            isConsecutive = false;
+            break;
+          }
+        }
+        if (isConsecutive) {
+          executeSetClear(`유효 런 검증 성공 (색상 ${targetColor} 연속 정렬)`);
+          return;
+        } else {
+          setGameFeedback("검증 실패: 런 조합은 동일 색상이면서 끊김 없이 연속된 숫자여야 합니다.", "red");
+          return;
+        }
+      }
+
+      setGameFeedback("검증 실패: 선택한 타일들이 루미큐브의 그룹 또는 런 규칙을 만족하지 않습니다.", "red");
+    }
+
+    function executeSetClear(successMessage) {
+      // Remove selected tiles from array
+      gameTiles = gameTiles.filter(t => !selectedTileIds.includes(t.id));
+      selectedTileIds = [];
+      clearedSetsCount++;
+      
+      setGameFeedback(successMessage, "green");
+      
+      // Auto refills down to 6 if running dry
+      if (gameTiles.length < 5) {
+        for (let i = 0; i < 4; i++) {
+          const newId = gameTiles.length ? Math.max(...gameTiles.map(t => t.id)) + 1 : 0;
+          gameTiles.push({
+            id: newId,
+            num: Math.floor(Math.random() * 13) + 1,
+            color: tileColors[Math.floor(Math.random() * tileColors.length)]
+          });
+        }
+      }
+      
+      renderGameTiles();
+      updateGameDashboard();
+
+      if (clearedSetsCount >= 3 && !gamificationState.gameWon) {
+        gamificationState.gameWon = true;
+        gamificationState.xp += XP_RULES.GAME_WIN;
+        evaluateLevel();
+        saveGamificationState();
+        updateGamificationUI();
+        alert("축하합니다! 루미큐브 시뮬레이션 클리어 보너스로 +40 XP를 획득했습니다.");
+      }
+    }
+
+    // ==================== NAVIGATION NAVIGATION AND ROUTING ====================
+    const navIds = ['home', 'projects', 'hobbies', 'terminal', 'game', 'contact'];
+    let logsArray = [];
 
     function switchTab(tabId) {
       const contents = document.querySelectorAll('.tab-content');
@@ -931,16 +1324,19 @@
 
       navIds.forEach(id => {
         const btn = document.getElementById(`nav-${id}`);
-        if (btn) btn.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5";
+        if (btn) btn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5";
         const mob = document.getElementById(`mob-${id}`);
         if (mob) mob.className = "flex flex-col items-center justify-center min-h-[48px] rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all tactile-btn";
       });
 
       const activeBtn = document.getElementById(`nav-${tabId}`);
-      if (activeBtn) activeBtn.className = "px-3.5 py-2 rounded-lg text-sm font-bold transition-colors text-brand-600 dark:text-brand-500 bg-brand-500/10";
+      if (activeBtn) activeBtn.className = "px-4 py-2 rounded-lg text-sm font-bold transition-colors text-brand-600 dark:text-brand-500 bg-brand-500/10";
       
       const activeMob = document.getElementById(`mob-${tabId}`);
       if (activeMob) activeMob.className = "flex flex-col items-center justify-center min-h-[48px] rounded-xl text-brand-600 dark:text-brand-500 bg-brand-500/10 transition-all tactile-btn";
+
+      awardXP('visitedTabs', tabId, XP_RULES.TAB_VISIT);
+      lucide.createIcons();
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -960,7 +1356,6 @@
       "THEATER AUDIENCE: STAGE IMMERSION"
     ];
 
-    // DYNAMIC IMAGE ASPECT RATIO ADAPTER (EXPANDED TO CHIMEMATIC METADATA PROPORTIONS)
     function detectAndClassifyAspect(imgElement) {
       const wrapper = imgElement.closest('.img-wrapper');
       if (!wrapper) return;
@@ -972,12 +1367,10 @@
       const badge = document.getElementById('aspect-ratio-badge');
 
       if (ratio > 1.25) {
-        // Landscape Image detection (Highly scaled for maximum visibility)
         wrapper.classList.remove('aspect-[4/7]', 'aspect-[4/5.3]', 'max-w-[240px]', 'max-w-[320px]', 'max-w-[380px]');
         wrapper.classList.add('aspect-[16/10]', 'max-w-2xl', 'w-full');
         if (badge) badge.innerText = `DETECTOR: LANDSCAPE (${width}x${height})`;
       } else {
-        // Portrait / Square Image detection (Expanded portrait limits to max 380px)
         wrapper.classList.remove('aspect-[16/10]', 'max-w-2xl');
         wrapper.classList.add('aspect-[4/7]', 'max-w-[380px]', 'w-full');
         if (badge) badge.innerText = `DETECTOR: PORTRAIT (${width}x${height})`;
@@ -1016,7 +1409,8 @@
         }
       }
 
-      // Re-trigger aspect-ratio detector badge for loaded slides
+      awardXP('viewedSlides', `slide_${currentHobbySlide}`, XP_RULES.SLIDE_VIEW);
+
       if (target) {
         const activeImg = target.querySelector('img');
         if (activeImg && activeImg.complete) {
@@ -1037,7 +1431,6 @@
     function handleBaseballImageError(img, type) {
       img.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320"><rect width="100%" height="100%" fill="%231e3a8a"/><text x="20" y="50" fill="%2360a5fa" font-family="sans-serif" font-size="14" font-weight="bold">Lions Base</text></svg>`;
     }
-    
     function handleFallbackBand(img) {
       img.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="420" viewBox="0 0 240 420"><rect width="100%" height="100%" fill="%231e1b4b"/><text x="20" y="50" fill="%23818cf8" font-family="sans-serif" font-size="12" font-weight="bold">College Band Club</text></svg>`;
     }
@@ -1087,7 +1480,6 @@
       updateTrackMeta(); if (isPlaying) updatePlayerUI(); else toggleMockPlayer();
     }
     
-    // SAFE DOM DECORATORS WITH NULL GUARDS
     function updateTrackMeta() {
       const track = tracklist[curTrackIdx];
       const titleEl = document.getElementById('player-title');
@@ -1116,7 +1508,6 @@
     let exploitBlocks = 0;
     
     function triggerAttack(type) {
-      // Auto-boot raw system log stream
       toggleTraceStream(true);
       
       const banner = document.getElementById('sim-alert-banner');
@@ -1128,13 +1519,11 @@
 
       if (!banner) return;
 
-      // Spike buffer metrics simulation
       if (ringBufferEl) {
         ringBufferEl.innerText = `${Math.floor(Math.random() * 20) + 75}%`;
       }
 
       if (type === 'normal') {
-        // Restore calm secure green banner
         banner.className = "p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 flex items-center justify-between transition-all duration-300 shadow-sm";
         if (iconContainer) iconContainer.innerHTML = '<i data-lucide="shield-check" class="w-5 h-5"></i>';
         if (title) title.innerText = "SYSTEM SECURE";
@@ -1144,17 +1533,16 @@
           status.className = "text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400";
         }
         lucide.createIcons();
-
-        appendExploitLog('NORMAL', 'sys_enter_read', 'PID: 9021 | Proc: nginx | Checked local /api/health with low latency.');
+        appendExploitLog('NORMAL', 'sys_enter_read', 'PID: 9021 | Proc: nginx | Checked local /api/health with low latency.', 'info');
         return;
       }
 
-      // Increment exploit mitigations counter
+      awardXP('triggeredAttacks', type, XP_RULES.ATTACK_TRIGGER);
+
       exploitBlocks++;
       const blockedEl = document.getElementById('blocked-count-val');
       if (blockedEl) blockedEl.innerText = exploitBlocks;
 
-      // Alert UI flashing red transition
       banner.className = "p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-between transition-all duration-300 shadow-sm animate-pulse";
       if (iconContainer) iconContainer.innerHTML = '<i data-lucide="shield-alert" class="w-5 h-5"></i>';
       if (status) {
@@ -1188,7 +1576,6 @@
 
       lucide.createIcons();
 
-      // Millisecond step audit logging sequence
       appendExploitLog('PROBE', syscall, `[INTERCEPT] raw_syscalls: Caught process matching ${attackName} signature.`, 'danger');
       
       setTimeout(() => {
@@ -1212,10 +1599,7 @@
     function appendExploitLog(phase, syscall, detail, logType) {
       const streamContainer = document.getElementById('trace-log-stream');
       if (!streamContainer) return;
-      
-      if (logsArray.length === 0) {
-        streamContainer.innerHTML = '';
-      }
+      if (logsArray.length === 0) streamContainer.innerHTML = '';
       
       const time = new Date().toISOString().split('T')[1].substring(0, 12);
       const log = { time, syscall, detail: `[${phase}] ${detail}`, type: logType };
@@ -1345,7 +1729,11 @@
     });
 
     window.onload = function() {
-      lucide.createIcons(); initSliderDots(); showHobbySlide(0); updateTrackMeta();
+      initSliderDots(); 
+      showHobbySlide(0); 
+      updateTrackMeta();
+      loadGamificationState();
+      initRummikubGame(); // Initializing Game Engine
     }
   </script>
 </body>
