@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>iamywl | Systems & Infrastructure Security Portfolio</title>
+  
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Devicon CDN for tech stack logos -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f5ff',
+              100: '#e0ebff',
+              500: '#3b82f6', 
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          },
+          animation: {
+            'fadeIn': 'fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Warm precision tactile feedback mechanics */
+    .tactile-btn {
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .tactile-btn:active {
+      transform: scale(0.97);
+    }
+    
+    /* Sticky header glassmorphism parameters */
+    .glass-panel {
+      backdrop-filter: saturate(190%) blur(26px);
+      -webkit-backdrop-filter: saturate(190%) blur(26px);
+    }
+    
+    /* Elegant Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen font-sans selection:bg-brand-500/30 selection:text-slate-900 overflow-x-hidden antialiased transition-colors duration-200">
+
+  <!-- BACKGROUND DEFERENCE GRADIENTS -->
+  <div class="fixed inset-0 -z-50 pointer-events-none overflow-hidden opacity-30 dark:opacity-100">
+    <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-brand-600/10 blur-[130px]"></div>
+    <div class="absolute top-1/3 -right-20 w-[450px] h-[450px] rounded-full bg-indigo-600/5 blur-[160px]"></div>
+    <div class="absolute -bottom-40 left-1/3 w-96 h-96 rounded-full bg-emerald-600/5 blur-[130px]"></div>
+  </div>
+
+  <!-- HEADER / STICKY GLASS NAVIGATION BAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/80 dark:border-white/5 bg-white/92 dark:bg-slate-950/92 text-slate-900 dark:text-slate-100 glass-panel shadow-sm dark:shadow-none">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Brand Signature Logo -->
+        <div class="flex items-center space-x-2.5 cursor-pointer" onclick="switchTab('home')">
+          <div class="p-2 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-500 border border-brand-500/20">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+          </div>
+          <span class="font-mono font-bold tracking-tight text-base sm:text-lg">
+            iamywl<span class="text-brand-600 dark:text-brand-500">://</span>portfolio
+          </span>
+        </div>
+
+        <!-- PC Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-1">
+          <button onclick="switchTab('home')" id="nav-home" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-brand-600 dark:text-brand-500 bg-brand-500/10">연구 요약</button>
+          <button onclick="switchTab('projects')" id="nav-projects" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5">프로젝트</button>
+          <button onclick="switchTab('hobbies')" id="nav-hobbies" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5">라이프 & 취미</button>
+          <button onclick="switchTab('terminal')" id="nav-terminal" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5">시뮬레이터</button>
+          <button onclick="switchTab('contact')" id="nav-contact" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5">연락처</button>
+        </nav>
+
+        <!-- Utility Toggles -->
+        <div class="flex items-center space-x-2">
+          <a href="https://github.com/iamywl" target="_blank" rel="noopener noreferrer" 
+             class="p-2.5 rounded-xl border border-slate-200 dark:border-white/5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5 transition-all tactile-btn" aria-label="GitHub Profile">
+            <i data-lucide="github" class="w-5 h-5"></i>
+          </a>
+          <button id="themeToggle" class="p-2.5 rounded-xl border border-slate-200 dark:border-white/5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5 transition-all tactile-btn" aria-label="Toggle Theme">
+            <i data-lucide="sun" id="sunIcon" class="w-5 h-5"></i>
+            <i data-lucide="moon" id="moonIcon" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE BOTTOM NAVIGATION (Adaptive Touch Target >= 48px) -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200/80 dark:border-white/5 bg-white/95 dark:bg-slate-950/92 glass-panel py-2 px-1 shadow-md">
+    <div class="grid grid-cols-5 gap-0.5 max-w-md mx-auto">
+      <button onclick="switchTab('home')" id="mob-home" class="flex flex-col items-center justify-center min-h-[48px] rounded-xl text-brand-600 dark:text-brand-500 bg-brand-500/10 transition-all tactile-btn">
+        <i data-lucide="home" class="w-4 h-4"></i>
+        <span class="text-[8px] mt-1 font-bold tracking-tight">홈</span>
+      </button>
+      <button onclick="switchTab('projects')" id="mob-projects" class="flex flex-col items-center justify-center min-h-[48px] rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all tactile-btn">
+        <i data-lucide="shield-alert" class="w-4 h-4"></i>
+        <span class="text-[8px] mt-1 font-semibold tracking-tight">프로젝트</span>
+      </button>
+      <button onclick="switchTab('hobbies')" id="mob-hobbies" class="flex flex-col items-center justify-center min-h-[48px] rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all tactile-btn">
+        <i data-lucide="heart" class="w-4 h-4"></i>
+        <span class="text-[8px] mt-1 font-semibold tracking-tight">취미</span>
+      </button>
+      <button onclick="switchTab('terminal')" id="mob-terminal" class="flex flex-col items-center justify-center min-h-[48px] rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all tactile-btn">
+        <i data-lucide="terminal" class="w-4 h-4"></i>
+        <span class="text-[8px] mt-1 font-semibold tracking-tight">실행</span>
+      </button>
+      <button onclick="switchTab('contact')" id="mob-contact" class="flex flex-col items-center justify-center min-h-[48px] rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all tactile-btn">
+        <i data-lucide="mail" class="w-4 h-4"></i>
+        <span class="text-[8px] mt-1 font-semibold tracking-tight">연락</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN VIEWPORT CONTEXT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-28 sm:pb-24">
+
+    <!-- ==================== HOME TAB ==================== -->
+    <div id="tab-home-content" class="tab-content space-y-16 animate-fadeIn">
+      
+      <!-- IT IS ME SECTION -->
+      <section class="p-8 rounded-2xl border border-slate-200/80 dark:border-white/5 bg-white dark:bg-slate-900/60 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- Profile Selfie -->
+          <div class="md:col-span-4 flex justify-center">
+            <div class="relative group rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden shadow-md max-w-[200px] aspect-[1/1] bg-slate-100">
+              <img src="selfi.jpeg" alt="iamywl 프로필" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%232563eb%22/><text x=%2250%25%22 y=%2255%25%22 fill=%22white%22 font-family=%22sans-serif%22 font-size=%2224%22 font-weight=%22bold%22 text-anchor=%22middle%22>IT IS ME</text></svg>'">
+            </div>
+          </div>
+          <!-- Profile Text Summary -->
+          <div class="md:col-span-8 space-y-4">
+            <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded bg-brand-500/10 text-brand-600 dark:text-brand-500 text-xs font-mono font-bold uppercase tracking-wider">
+              <span>PROFILER INDEX / 001</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100">IT IS ME — 안녕하세요이용원입니다잘부탁드립니다</h2>
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed font-medium break-keep">
+              안녕하세요, 시스템 및 인프라 보안 연구원 iamywl입니다. <br>
+              어려운 커널 단의 취약점과 구조적 한계를 eBPF 및 자동화 코드로 한계 없이 추적하고 돌파하는 것을 좋아합니다. <br>
+              기술적 몰입의 반대편에서는 인디 음악을 귀에 담고, 새벽 해안 도로를 질주하고, 야구 직관에 열정을 쏟으며 삶의 선명한 조화를 맞추고 있습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HERO SECTOR -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full text-xs font-mono tracking-wider uppercase border border-brand-500/20 bg-brand-500/10 text-brand-600 dark:text-brand-500 font-bold">
+            <i data-lucide="activity" class="w-3.5 h-3.5 animate-pulse"></i>
+            <span class="break-keep">Linux Kernel Security Analyst</span>
+          </div>
+          
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-slate-100 break-keep">
+            리눅스 커널의 보안 공백을 <br class="hidden sm:inline">
+            <span class="bg-gradient-to-r from-brand-600 via-indigo-650 to-blue-500 dark:from-brand-400 dark:via-indigo-400 dark:to-cyan-400 bg-clip-text text-transparent">eBPF와 머신러닝</span>으로 해결합니다.
+          </h1>
+          
+          <p class="text-base text-slate-600 dark:text-slate-350 leading-relaxed font-normal break-keep">
+            리눅스 커널 내부 동작을 가볍고 기민하게 추적하고 시스템 위협 행위를 심도 깊은 분석 모형을 설계해 실시간 예방 제어합니다.
+          </p>
+
+          <div class="flex flex-wrap gap-4 pt-2">
+            <button onclick="switchTab('terminal')" class="flex items-center space-x-2.5 min-h-[48px] px-6 py-3 rounded-xl text-sm font-bold bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white shadow-lg shadow-brand-500/20 transition-all tactile-btn">
+              <i data-lucide="terminal" class="w-4.5 h-4.5"></i>
+              <span>eBPF 시뮬레이터 실행하기</span>
+            </button>
+            <button onclick="switchTab('projects')" class="flex items-center space-x-2 min-h-[48px] px-6 py-3 rounded-xl text-sm font-bold border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 transition-all tactile-btn">
+              <span>연구 프로젝트 보기</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative rounded-xl border border-slate-200 dark:border-white/5 bg-slate-100/80 dark:bg-slate-900/40 overflow-hidden shadow-xl">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-white/5 bg-slate-200/80 dark:bg-slate-950/80">
+              <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500/90 inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/90 inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500/90 inline-block"></span>
+                <span class="text-[11px] font-mono ml-2 text-slate-600 dark:text-slate-400 font-bold">ebpf_monitor_daemon</span>
+              </div>
+              <div class="flex items-center space-x-1.5 font-mono text-[9px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
+                <span class="font-bold">ACTIVE</span>
+              </div>
+            </div>
+
+            <div class="p-4 font-mono text-[11px] sm:text-xs space-y-3.5 h-80 overflow-y-auto bg-white/40 dark:bg-slate-950/40">
+              <div class="text-brand-600 dark:text-brand-400 font-bold">[TRACE] Subscribing to raw_syscalls:sys_enter...</div>
+              <div class="p-3 rounded-lg border border-slate-200 dark:border-white/5 bg-white/90 dark:bg-slate-950/80">
+                <div class="flex justify-between text-[10px] mb-1.5 font-bold">
+                  <span class="text-slate-500 dark:text-slate-400">EVENT_ID: #40102</span>
+                  <span class="text-brand-600 dark:text-brand-500">sys_enter_execve</span>
+                </div>
+                <div class="text-slate-800 dark:text-slate-200 font-semibold">Proc: <strong class="text-indigo-600 dark:text-indigo-400 font-mono font-bold">bash</strong> (PID: 12845)</div>
+                <div class="text-slate-600 dark:text-slate-400 text-[10px] truncate mt-0.5 font-medium">Arg: /usr/bin/sudo apt update</div>
+                <div class="mt-2 text-right text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-500/10 py-0.5 px-1.5 rounded w-fit ml-auto">[ML SCORE: 0.01]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== NEW TAB: PROJECTS (ebpf_NSR, IaC_apple_silicon, Middleware_Hello) ==================== -->
+    <div id="tab-projects-content" class="tab-content space-y-12 animate-fadeIn hidden">
+      <div class="border-b border-slate-200 dark:border-white/5 pb-5">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-mono tracking-wider uppercase bg-brand-500/10 text-brand-600 dark:text-brand-500 font-bold mb-3">
+          <span>PROJECTS MATRIX</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 break-keep">
+          지능형 보안 관측부터 <span class="text-brand-600 dark:text-brand-400">클라우드 아키텍처 자동화</span>까지
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 font-semibold">실제 문제를 정의하고, 오픈소스 기술 융합과 코드를 통해 구현한 핵심 프로젝트 요약</p>
+      </div>
+
+      <!-- PROJECT GRID SYSTEM -->
+      <div class="space-y-12">
+        
+        <!-- PROJECT 1: ebpf_NSR -->
+        <div class="p-8 rounded-2xl border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900/60 shadow-sm space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+              <div class="p-3 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-500 border border-brand-500/10">
+                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold font-mono text-slate-900 dark:text-slate-100">ebpf_NSR Agent</h3>
+                <p class="text-[11px] font-mono text-brand-600 dark:text-brand-400 font-bold">eBPF & ML-based Container Security System</p>
+              </div>
+            </div>
+            <a href="https://github.com/iamywl/ebpf_NSR" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-4 rounded-xl bg-slate-100 dark:bg-slate-950 text-xs font-bold border border-slate-200 dark:border-white/10 flex items-center space-x-1.5 hover:bg-slate-200 text-slate-800 dark:text-slate-200 tactile-btn">
+              <span>GitHub Repository</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Analysis Block -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center space-x-1 font-mono">
+                <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+                <span>아이디어 및 핵심 문제의식</span>
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
+                컨테이너 기술은 효율적인 가상화 기법이지만, 시스템 콜을 통해 호스트 커널에 접근 가능한 구조적인 보안 문제점이 있습니다. 이에 대한 대안으로 Micro VM을 사용할 수 있지만 시스템 오버헤드로 인해 높은 비용이 발생한다는 한계가 있습니다. <br>
+                또한, 시스템 콜 프로파일을 정적으로 제어하는 방식은 `open`과 같이 정상적인 프로세스도 사용해야 하는 시스템 콜의 사용을 제한하게 되어 실제 서비스 기동을 방해하거나 잠재적 위협(Dirty COW, heapspray, OOB 등 대량 시스템 콜을 동반한 커널 취약점 공격)을 유연하게 대처하지 못합니다. 따라서 시스템 콜의 사용횟수, 인자 유사도 등 복수 지표를 유기적으로 조합해 정상과 이상을 판단할 새로운 동적 감시 모델을 제안합니다.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center space-x-1 font-mono">
+                <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+                <span>구현 사상 (Why eBPF & ML?)</span>
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
+                **eBPF 선정 이유**: 커널 공간은 C언어를 기반으로 구축되어 다양한 기계학습 모형을 직접 연산하기 힘듭니다. eBPF는 가벼운 시스템 콜 후킹 레이어만 안전하게 가동하고 분석 데이터를 유저 스페이스 ML 파이프라인으로 저비용 전달할 수 있습니다. 기존 strace, ptrace 등 시스템 콜 호출 이후 가로채는 방식 대비 오버헤드가 극히 낮습니다. <br>
+                **ML 선정 이유**: 해커들이 사용하는 공격기법들이 구현된 코드가 많이 없으며 딥러닝(DL)을 사용하였을 때의 오버헤드를 고려하면 낮은 연산량을 요구하는 기법이 필요하였습니다. 정상 프로세스와 공격 프로세스의 구분은 특정 지표만으로 구분되지 않고 다양한 지표를 활용하여 종합적으로 판단해야하는 것이 데이터를 통해 관측되어 머신러닝을 도입하였습니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Icons Tech stack -->
+          <div class="pt-4 border-t border-slate-100 dark:border-white/5">
+            <span class="text-[11px] font-bold text-slate-400 block mb-2 uppercase font-mono">INTEGRATED TECH STACKS</span>
+            <div class="flex flex-wrap gap-4 items-center">
+              <div class="flex items-center space-x-1.5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" width="20" height="20" alt="C"><span class="text-xs font-mono font-bold">C</span></div>
+              <div class="flex items-center space-x-1.5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="20" height="20" alt="Python"><span class="text-xs font-mono font-bold">Python</span></div>
+              <div class="flex items-center space-x-1.5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="20" height="20" alt="Linux"><span class="text-xs font-mono font-bold">Linux Kernel</span></div>
+              <div class="flex items-center space-x-1.5"><img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" width="28" height="20" alt="scikit"><span class="text-xs font-mono font-bold">scikit-learn</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 2: IaC_apple_silicon -->
+        <div class="p-8 rounded-2xl border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900/60 shadow-sm space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+              <div class="p-3 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-500 border border-brand-500/10">
+                <i data-lucide="cloud" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold font-mono text-slate-900 dark:text-slate-100">IaC_apple_silicon</h3>
+                <p class="text-[11px] font-mono text-brand-600 dark:text-brand-400 font-bold">Infrastructure as Code for Apple M-series virtualization</p>
+              </div>
+            </div>
+            <a href="https://github.com/iamywl/IaC_apple_sillicon" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-4 rounded-xl bg-slate-100 dark:bg-slate-950 text-xs font-bold border border-slate-200 dark:border-white/10 flex items-center space-x-1.5 hover:bg-slate-200 text-slate-800 dark:text-slate-200 tactile-btn">
+              <span>GitHub Repository</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
+            Apple Silicon 하드웨어 특성에 완전히 최적화된 로컬 가상화 인프라 구성을 코드로 설계 및 전파하는 프로젝트입니다. <br>
+            고성능 M-series CPU 코어 자원과 하이퍼바이저 가속 레이어를 Tart 가상 머신 드라이버 및 선언식 코드 모델과 조율하여 전체 로컬 가상 DevOps 인프라 환경 구축을 원격 스크립트로 완전 자동화했습니다.
+          </p>
+
+          <!-- Icons Tech stack -->
+          <div class="pt-4 border-t border-slate-100 dark:border-white/5">
+            <span class="text-[11px] font-bold text-slate-400 block mb-2 uppercase font-mono">INTEGRATED TECH STACKS</span>
+            <div class="flex flex-wrap gap-4 items-center">
+              <div class="flex items-center space-x-1.5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="20" height="20" alt="Apple"><span class="text-xs font-mono font-bold">Apple Silicon</span></div>
+              <div class="flex items-center space-x-1.5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original.svg" width="20" height="20" alt="Ansible"><span class="text-xs font-mono font-bold">Ansible</span></div>
+              <div class="flex items-center space-x-1.5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg" width="20" height="20" alt="Bash"><span class="text-xs font-mono font-bold">Shell Script</span></div>
+              <div class="flex items-center space-x-1.5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="20" height="20" alt="Git"><span class="text-xs font-mono font-bold">Git Integration</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 3: Middleware_Hello -->
+        <div class="p-8 rounded-2xl border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900/60 shadow-sm space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+              <div class="p-3 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-500 border border-brand-500/10">
+                <i data-lucide="server" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold font-mono text-slate-900 dark:text-slate-100">Middleware_Hello System</h3>
+                <p class="text-[11px] font-mono text-brand-600 dark:text-brand-400 font-bold">WEB/WAS Middleware & Real-Time Performance APM Cluster</p>
+              </div>
+            </div>
+            <a href="https://github.com/iamywl/Middleware_Hello" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-4 rounded-xl bg-slate-100 dark:bg-slate-950 text-xs font-bold border border-slate-200 dark:border-white/10 flex items-center space-x-1.5 hover:bg-slate-200 text-slate-800 dark:text-slate-200 tactile-btn">
+              <span>GitHub Repository</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-white/5 space-y-2">
+            <div class="text-[10px] font-mono font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest">one-command automated spin up</div>
+            <code class="block text-xs font-mono font-bold p-2 bg-white dark:bg-slate-900 rounded border border-slate-200 dark:border-white/5 text-brand-600 dark:text-brand-400 select-all">$ docker-compose up -d</code>
+            <p class="text-xs text-slate-600 dark:text-slate-400 font-medium">단 한 줄의 명령어로 이중화 WAS 아키텍처, 실시간 APM, SSO 토큰 서버, HTTPS 암호화 인프라 전체를 일체형 프로비저닝합니다.</p>
+          </div>
+
+          <!-- Description and Comparative Matrix -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pt-2">
+            <div class="md:col-span-7 space-y-4">
+              <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider font-mono">실제 기업 운영 환경과 동일한 3-Tier 아키텍처</h4>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
+                Nginx 리버스 프록시와 SSL Termination을 기반으로 클라이언트의 인바운드 암호화 통신을 받고, 백엔드 Tomcat 2대로 Round Robin 이중화 로드밸런싱을 수행합니다. 데이터 영속성을 갖춘 MySQL DB와 세션을 암호화하는 Keycloak SSO(OIDC 연동) 통합으로 완벽한 안전성을 꾀했습니다.
+              </p>
+            </div>
+            
+            <div class="md:col-span-5 p-4 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-950/40 space-y-2 text-xs">
+              <span class="text-[10px] font-mono font-bold text-purple-600 dark:text-purple-400 block uppercase">APM: Scouter vs Jennifer</span>
+              <p class="text-[11px] text-slate-600 dark:text-slate-400 font-semibold break-keep font-mono">
+                Jennifer는 상용 유료 솔루션이므로 대체 불가하지만, 동일 계열 Java Agent 방식이자 제니퍼소프트 핵심 출신 엔지니어가 설계한 오픈소스 **Scouter**를 도입하여 실무 수준의 Active Service, TPS, Heap GC 리드타임 튜닝 가치가 완전히 일치합니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Full Tech stack grid devicons -->
+          <div class="pt-4 border-t border-slate-100 dark:border-white/5 space-y-3">
+            <span class="text-[11px] font-bold text-slate-400 block uppercase font-mono">INTEGRATED MIDDLEWARE COMPONENT TECH STACKS</span>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3.5">
+              <div class="p-3 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-950/40 flex items-center space-x-2">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg" class="w-8 h-8" alt="Nginx">
+                <div class="text-[10px] font-mono"><strong class="text-slate-900 dark:text-slate-200 block">Nginx 1.24</strong>LB & Proxy</div>
+              </div>
+              <div class="p-3 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-950/40 flex items-center space-x-2">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tomcat/tomcat-original.svg" class="w-8 h-8" alt="Tomcat">
+                <div class="text-[10px] font-mono"><strong class="text-slate-900 dark:text-slate-200 block">Tomcat 10</strong>Dual WAS 이중화</div>
+              </div>
+              <div class="p-3 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-950/40 flex items-center space-x-2">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="w-8 h-8" alt="MySQL">
+                <div class="text-[10px] font-mono"><strong class="text-slate-900 dark:text-slate-200 block">MySQL 8.0</strong>Persistent DB</div>
+              </div>
+              <div class="p-3 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-950/40 flex items-center space-x-2">
+                <img src="https://avatars.githubusercontent.com/u/13431280?s=200&v=4" class="w-8 h-8 rounded" alt="Scouter">
+                <div class="text-[10px] font-mono"><strong class="text-slate-900 dark:text-slate-200 block">Scouter APM</strong>Java Perf Monitor</div>
+              </div>
+              <div class="p-3 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-950/40 flex items-center space-x-2">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prometheus/prometheus-original.svg" class="w-8 h-8" alt="Prom">
+                <div class="text-[10px] font-mono"><strong class="text-slate-900 dark:text-slate-200 block">Prometheus</strong>Exporter Metrics</div>
+              </div>
+              <div class="p-3 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-950/40 flex items-center space-x-2">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg" class="w-8 h-8" alt="Grafana">
+                <div class="text-[10px] font-mono"><strong class="text-slate-900 dark:text-slate-200 block">Grafana</strong>JSON Dashboard</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== HOBBIES & LIFESTYLE TAB (CINEMATIC EXPANDED DECK) ==================== -->
+    <div id="tab-hobbies-content" class="tab-content space-y-12 animate-fadeIn hidden">
+      <div class="border-b border-slate-200 dark:border-white/5 pb-5">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-mono tracking-wider uppercase bg-purple-500/10 text-purple-600 dark:text-purple-400 font-bold mb-3">
+          <span>Sensory Balance & Spectrum Room</span>
+        </div>
+        
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 break-keep">
+          어쿠스틱 감성, 무대의 몰입, 심야의 질주, 라팍의 직관으로 <span class="text-purple-600 dark:text-purple-450">삶의 조화</span>를 이룹니다
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 font-semibold break-keep">
+          기계식 이진수 분석을 정지하고 감성 주파수를 조율하는 엔지니어 iamywl의 9대 프리젠테이션 카드 슬라이드
+        </p>
+      </div>
+
+      <!-- PPT MASTER FULL REAL-ESTATE PRESENTATION FRAME -->
+      <div class="relative w-full max-w-7xl mx-auto border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-900/90 rounded-2xl overflow-hidden shadow-lg">
+        
+        <!-- SLIDE TRACKER TOP HEADER BAR -->
+        <div class="px-6 py-4.5 border-b border-slate-200 dark:border-white/5 flex items-center justify-between bg-slate-50/50 dark:bg-slate-950/50">
+          <div class="flex items-center space-x-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-600 inline-block animate-pulse"></span>
+            <span class="text-xs font-mono font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest" id="ppt-slide-tag">YOUTUBE MUSIC RECAP</span>
+            
+            <!-- Real-time dynamic Aspect Ratio badge -->
+            <span id="aspect-ratio-badge" class="ml-3 text-[9px] font-mono font-bold bg-purple-500/10 text-purple-600 px-2 py-0.5 rounded border border-purple-500/20">DETECTOR: STANDBY</span>
+          </div>
+          <div class="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20" id="ppt-slide-index">
+            01 / 09
+          </div>
+        </div>
+
+        <!-- GIANT SLIDE MAIN AREA (ENHANCED LAYOUT RATIOS: 50/50 SPLIT AND HIGH-SCALE IMAGES) -->
+        <div class="p-6 sm:p-12 min-h-[520px] flex items-center bg-white dark:bg-slate-950/20">
+          
+          <!-- SLIDE 1: MUSIC GENRE (HANRORO INCIDENT) -->
+          <div id="hobby-slide-0" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn">
+            <div class="md:col-span-6 flex justify-center">
+              <!-- Enlarged wrapper constraints allowing max portrait width up to 380px -->
+              <div class="img-wrapper relative group rounded-xl border border-slate-300 dark:border-white/10 overflow-hidden shadow-lg w-full max-w-[380px] aspect-[4/7] bg-slate-950 flex items-center justify-center">
+                <img src="recap_category.jpg" alt="최애 장르" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onload="detectAndClassifyAspect(this)" onerror="handleMusicImageError(this, 'genre')">
+                <div class="absolute bottom-2.5 left-2.5 bg-white/95 dark:bg-slate-950/80 backdrop-blur-md px-2 py-1 rounded text-[9px] font-mono font-bold text-purple-600 dark:text-purple-400 border border-slate-300 dark:border-white/5">recap_category.jpg</div>
+              </div>
+            </div>
+            <div class="md:col-span-6 space-y-6">
+              <div class="space-y-1">
+                <span class="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest">CHAPTER 01 / SOUND ESCAPE</span>
+                <h3 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 break-keep">노래듣기 인디, POP, J-POP</h3>
+              </div>
+              <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
+                주로 노래를 들으면서 쉬는 편이며, 한국 인디 음악, 얼터너티브, POP(Bieber in coachella, OASIS, JS), J-POP 등 폭넓은 스펙트럼을 편식 없이 청취합니다. 특히 한로로의 노래를 들으며 인디 감성에 깊게 입문했습니다.
+              </p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 break-keep font-medium italic">
+                * 최근에는 한로로 님이 대중에게 너무나 큰 사랑을 받는 스타로 도약해 버리셔서(?) 나만의 숨겨진 보물을 나누는 듯한 희소한 인디 가치를 좇아 아주 살짝 덜 듣는 귀여운 비하인드가 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- SLIDE 2: HIDDEN GEM ARTISTS -->
+          <div id="hobby-slide-1" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
+            <div class="md:col-span-6 flex justify-center">
+              <div class="img-wrapper relative group rounded-xl border border-slate-300 dark:border-white/10 overflow-hidden shadow-lg w-full max-w-[380px] aspect-[4/7] bg-slate-950 flex items-center justify-center">
+                <img src="recap_sin.jpg" alt="최애 아티스트" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onload="detectAndClassifyAspect(this)" onerror="handleMusicImageError(this, 'artist')">
+                <div class="absolute bottom-2.5 left-2.5 bg-white/95 dark:bg-slate-950/80 backdrop-blur-md px-2 py-1 rounded text-[9px] font-mono font-bold text-pink-600 dark:text-pink-400 border border-slate-300 dark:border-white/5">recap_sin.jpg</div>
+              </div>
+            </div>
+            <div class="md:col-span-6 space-y-6">
+              <div class="space-y-1">
+                <span class="text-xs font-mono font-bold text-pink-600 dark:text-pink-400 uppercase tracking-widest">CHAPTER 02 / EXCLUSIVE SELECTION</span>
+                <h3 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 break-keep">나만 아는 특별한 보이스 컬러</h3>
+              </div>
+              <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
+                남몰래 숨겨두고 듣던 '노이(neu)'라는 인디 가수가 있는데, 최근 BTS의 샤라웃을 받아 수면 위로 알려지며 묘한 성취감을 느꼈습니다. <br>
+                전 피겨선수 출신인 아티스트 '신지훈'의 맑고 쫀쫀한 가창(대표곡: 자유비행)을 깊이 사랑하고, 인디 밴드 2.10.4.1과 하현상을 좋아합니다. 비록 최근에는 새로운 인디 발굴에 열을 올리느라 빈도가 조금 줄었지만, 언제나 마음속 첫 페이지를 장식하는 원석들입니다.
+              </p>
+              
+              <!-- Mini player widget inside canvas -->
+              <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-white/5 space-y-3 max-w-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-[9px] font-mono text-purple-600 dark:text-purple-400 uppercase tracking-wider font-bold">MOCK AUDIOS</span>
+                  <span id="player-status-badge" class="text-[8px] font-mono font-bold text-slate-600 dark:text-slate-300 bg-slate-200 dark:bg-slate-900 px-2 py-0.5 rounded">STANDBY</span>
+                </div>
+                <div class="space-y-0.5">
+                  <div id="player-title" class="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">자유 비행</div>
+                  <div id="player-artist" class="text-[10px] text-slate-600 dark:text-slate-400 font-semibold truncate font-mono">신지훈 · <span class="text-purple-600 dark:text-purple-400 font-bold">인디포크</span></div>
+                </div>
+                <div class="space-y-1">
+                  <div class="h-1 w-full bg-slate-200 dark:bg-slate-900 rounded-full overflow-hidden"><div id="player-progress-bar" class="h-full bg-purple-500" style="width: 0%"></div></div>
+                  <div class="flex justify-between text-[8px] font-mono font-bold text-slate-500"><span id="player-timer-cur">0:00</span><span id="player-timer-dur">3:42</span></div>
+                </div>
+                <div class="flex items-center justify-between pt-0.5">
+                  <button id="player-btn-toggle" onclick="toggleMockPlayer()" class="min-h-[38px] px-3.5 py-1 rounded-lg text-[10px] font-bold bg-purple-600 text-white transition-all tactile-btn">재생하기</button>
+                  <span id="player-index-indicator" class="text-[9px] font-mono font-bold text-slate-500">1 / 4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLIDE 3: UNIVERSITY BANDS -->
+          <div id="hobby-slide-2" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
+            <div class="md:col-span-6 flex justify-center">
+              <div class="img-wrapper relative group rounded-xl border border-slate-300 dark:border-white/10 overflow-hidden shadow-lg w-full max-w-[380px] aspect-[4/7] bg-slate-950 flex items-center justify-center">
+                <img src="band_univ1.JPG" alt="대학교 밴드" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onload="detectAndClassifyAspect(this)" onerror="handleFallbackBand(this)">
+                <div class="absolute bottom-2.5 left-2.5 bg-white/95 dark:bg-slate-950/80 backdrop-blur-md px-2 py-1 rounded text-[9px] font-mono font-bold text-indigo-600 dark:text-indigo-400 border border-slate-300 dark:border-white/5">band_univ1.JPG</div>
+              </div>
+            </div>
+            <div class="md:col-span-6 space-y-6">
+              <div class="space-y-1">
+                <span class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest">CHAPTER 03 / CAMPUS VIBES</span>
+                <h3 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 break-keep">대학교 밴드</h3>
+              </div>
+              <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
+                대학가요제에서 보여준 아마추어 밴드들의 날것 그대로의 거침없는 열정에 매료된 뒤, 전국의 개성 넘치는 대학교 밴드 동아리들의 축제 및 공연들을 찾아 직접 관람하는 취미를 가졌습니다.
+              </p>
+              
+              <div class="pt-2">
+                <a href="https://www.youtube.com/watch?v=yrsAbtsDiLs" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs inline-flex items-center space-x-2 transition-all tactile-btn shadow-md">
+                  <i data-lucide="play" class="w-4 h-4"></i>
+                  <span>대학가요제 전설적인 영상 감상하기</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLIDE 4: SOLO TRAVEL & JEJU SCENERY -->
+          <div id="hobby-slide-3" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
+            <div class="md:col-span-6 flex justify-center">
+              <!-- Enlarged Dual Image Grid from max-w-[280px] to max-w-md -->
+              <div class="grid grid-cols-2 gap-3 w-full max-w-md">
+                <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
+                  <img src="tour_self.jpeg" alt="혼자 여행" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackTravel(this, 'self')">
+                </div>
+                <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
+                  <img src="tour_jeju_self.JPG" alt="제ju 차박" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackTravel(this, 'jeju')">
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-6 space-y-6">
+              <div class="space-y-1">
+                <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest">CHAPTER 04 / SOLO WANDERER</span>
+                <h3 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 break-keep">여행</h3>
+              </div>
+              <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
+                혼자서 떠나는 고즈넉한 여행을 좋아합니다. 자유를 온몸으로 만끽하고, 아름다운 제주의 풍경을 카메라 프레임에 기록합니다. 머리가 피곤할 때는 바다가 보이는 길가에 가만히 주차해두고, 차 안에서 조용히 노래를 들으며 멍하니 쉬는 것 자체가 최고의 명상이자 힐링입니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- SLIDE 5: ANIME MANIA (OTAKU LIFE) -->
+          <div id="hobby-slide-4" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
+            <div class="md:col-span-6 flex justify-center">
+              <!-- Enlarged Dual Image Grid to max-w-md -->
+              <div class="grid grid-cols-2 gap-3 w-full max-w-md">
+                <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
+                  <img src="shibuya.png" alt="지옥락" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackAnime(this, 'shibuya')">
+                </div>
+
+                <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
+                  <img src="harrypotter.png" alt="포터" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackAnime(this, 'potter')">
+                </div>
+
+                <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
+                  <img src="gojo.jpeg" alt="고조" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackAnime(this, 'gojo')">
+                </div>
+
+                <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
+                  <img src="geto.jpeg" alt="게토" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackAnime(this, 'geto')">
+                </div>
+
+              </div>
+            </div>
+            <div class="md:col-span-6 space-y-6">
+              <div class="space-y-1">
+                <span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">CHAPTER 05 / ANIMATION CRADLE</span>
+                <h3 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 break-keep">오타쿠</h3>
+              </div>
+              <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
+                귀멸의 칼날, 주술회전, 진격의 거인, 체인소맨을 깊이 탐닉하며, 7글자가 훨씬 넘어가더라도 탄탄하고 압도적인 연출과 세계관을 갖춘 대하 애니메이션을 한 컷 한 컷 음미하는 당당한 오타쿠이자 해리포터 마니아입니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- SLIDE 6: THE MACHINE reflecting ME -->
+          <div id="hobby-slide-5" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
+            <div class="md:col-span-6 flex justify-center">
+              <div class="img-wrapper relative group rounded-xl border border-slate-300 dark:border-white/10 overflow-hidden shadow-lg w-full max-w-[380px] aspect-[4/7] bg-slate-950 flex items-center justify-center">
+                <img src="geneg70.jpeg" alt="G70" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onload="detectAndClassifyAspect(this)" onerror="handleFallbackCar(this, 'g70')">
+                <div class="absolute bottom-2.5 left-2.5 bg-white/95 dark:bg-slate-950/80 backdrop-blur-md px-2 py-1 rounded text-[9px] font-mono font-bold text-amber-600 dark:text-amber-400 border border-slate-300 dark:border-white/5">geneg70.jpeg</div>
+              </div>
+            </div>
+            <div class="md:col-span-6 space-y-6">
+              <div class="space-y-1">
+                <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest">CHAPTER 06 / AUTOMOTIVE PHILOSOPHY</span>
+                <h3 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 break-keep">드라이빙</h3>
+              </div>
+              <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
+                처음 운전을 배울 때는 그저 출렁임 없는 안락한 승차감과 극도의 안정적인 컴포트 주행만을 고집했습니다. 하지만 제주도에 거주하는 자동차 매니아 친구 덕분에 타이트하게 노면을 잡고 나가는 후륜 기반 세단의 날렵하고 기민한 코너링 피드백을 알게 된 이후 드라이빙의 역동적인 손맛을 사랑하게 되었습니다. G70은 제 조향 성향을 완벽하게 대변합니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- SLIDE 7: DRIVING EVOLUTION -->
+          <div id="hobby-slide-6" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
+            <div class="md:col-span-6 flex justify-center">
+              <div class="img-wrapper relative group rounded-xl border border-slate-300 dark:border-white/10 overflow-hidden shadow-lg w-full max-w-[380px] aspect-[4/7] bg-slate-950 flex items-center justify-center">
+                <img src="drive_200.jpeg" alt="계기판 드라이브" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onload="detectAndClassifyAspect(this)" onerror="handleFallbackCar(this, 'gauge')">
+                <div class="absolute bottom-2.5 left-2.5 bg-white/95 dark:bg-slate-950/80 backdrop-blur-md px-2 py-1 rounded text-[9px] font-mono font-bold text-red-600 dark:text-red-400 border border-slate-300 dark:border-white/5">drive_200.jpeg</div>
+              </div>
+            </div>
+            <div class="md:col-span-6 space-y-6">
+              <div class="space-y-1">
+                <span class="text-xs font-mono font-bold text-red-600 dark:text-red-400 uppercase tracking-widest">CHAPTER 07 / CORNERING IGNITION</span>
+                <h3 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 break-keep">민첩하지만, 평소에는 모범 운전</h3>
+              </div>
+              <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
+                초보 시절의 컴포트 주행 감각에서 시작해 이제는 후륜 세단 특유의 탄탄하고 직관적인 응답 속도의 짜릿함을 즐깁니다. <br>
+                평상시에는 신호와 제한속도를 철저하게 준수하는 세상 모범적이고 방어적인 안전 주행을 정석으로 실천하지만, 이따금씩 고독한 새벽 밤길 코너를 가볍게 스칠 때의 민첩한 차체 밸런스에서 해방감을 만끽합니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- SLIDE 8: BASEBALL HERO -->
+          <div id="hobby-slide-7" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
+            <div class="md:col-span-6 flex justify-center flex-col items-center space-y-3">
+              <!-- Enlarged Baseball Multi Grid from max-w-[300px] to max-w-xl -->
+              <div class="grid grid-cols-3 gap-2 w-full max-w-xl">
+                <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
+                  <img src="baseball_diaze.jpeg" alt="선수와 셀카" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackBaseball(this, 'selfie')">
+                </div>
+                <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
+                  <img src="baseball_all.jpg" alt="라팍 직관" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackBaseball(this, 'all')">
+                </div>
+                <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
+                  <img src="baseball_houseoflions.JPG" alt="하우스오브라이온즈" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackBaseball(this, 'house')">
+                </div>
+              </div>
+              <span class="text-[10px] font-mono font-bold text-slate-500">diaze.jpeg / all.jpg / houseoflions.JPG</span>
+            </div>
+            <div class="md:col-span-6 space-y-6">
+              <div class="space-y-1">
+                <span class="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">CHAPTER 08 / SUNG-BLUE DESTINY</span>
+                <h3 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 break-keep">최 강 삼 성!</h3>
+              </div>
+              <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
+                올해 대구에서 도쿄로 건너가는 비행기 안, 기내 탑승객들이 조용하게 웅성거리는 무리 틈바구니 속에서 우연히 야구 용병 투수 디아즈(David Buchanan) 선수를 마주하게 되었고, 호기심에 뜻깊은 셀피 한 장을 찍었습니다. <br>
+                야구를 전혀 몰랐던 상태에서 이 우연이 큰 도화선이 되어 '라팍' 경기장을 찾아 직관에 온전히 입문하게 되었고, 최근에는 엄청난 예매 추첨 경쟁률을 뚫고 '하우스 오브 라이온즈' 팝업 체험까지 당첨되어 정말 짜릿하고 재미있는 주말 직관 힐링을 이끌어가는 중입니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- SLIDE 9: THEATER -->
+          <div id="hobby-slide-8" class="hobby-slide w-full grid grid-cols-1 md:grid-cols-12 gap-10 items-center animate-fadeIn hidden">
+            <div class="md:col-span-6 flex justify-center">
+              <!-- Enlarged Dual Image Grid to max-w-md -->
+              <div class="grid grid-cols-2 gap-3 w-full max-w-md">
+                <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
+                  <img src="theater.jpeg" alt="연극 1" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackTheater(this, 1)">
+                </div>
+                <div class="img-wrapper relative rounded-lg border border-slate-300 dark:border-white/10 overflow-hidden bg-slate-950 aspect-[4/5.3]">
+                  <img src="theater_2.jpeg" alt="연극 2" class="w-full h-full object-cover" onload="detectAndClassifyAspect(this)" onerror="handleFallbackTheater(this, 2)">
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-6 space-y-6">
+              <div class="space-y-1">
+                <span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">CHAPTER 09 / THEATER IMMERSION</span>
+                <h3 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100 break-keep">연극 관람</h3>
+              </div>
+              <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed font-semibold break-keep">
+                고작 1미터 눈앞 지척에서 배우들이 눈빛을 교환하며 생으로 호흡하고 소리치는 오리지널 공간. <br>
+                모든 목소리와 감정의 주파수가 디지털 앰프나 인위적인 스피커 필터를 한 겹도 거치지 않고 오롯이 가슴에 때려 꽂히는 순간은 매번 대단히 신선하고 깊은 울림을 줍니다. 관객과 배우가 완벽히 하나 되는 마지막 화려한 커튼콜 순간은 언제 봐도 전율이 흐르는 짜릿한 추억입니다.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- PPT FOOTER CONTROL NAVIGATION BAR -->
+        <div class="px-6 py-5 border-t border-slate-200 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-950/40">
+          
+          <!-- Slider Navigation Dots (PPT Indicator) -->
+          <div class="flex items-center space-x-2.5 order-2 sm:order-1" id="ppt-dots-container">
+            <!-- Programmatically initialized below -->
+          </div>
+
+          <!-- Tactile Prev/Next Actions (>= 44px for warm precisions touch controls) -->
+          <div class="flex items-center space-x-3 order-1 sm:order-2">
+            <button onclick="prevHobbySlide()" class="flex items-center justify-center min-w-[52px] min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-all tactile-btn" aria-label="Previous Slide">
+              <i data-lucide="chevron-left" class="w-4.5 h-4.5"></i>
+            </button>
+            <button onclick="nextHobbySlide()" class="flex items-center justify-center min-w-[52px] min-h-[44px] px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white transition-all tactile-btn" aria-label="Next Slide">
+              <i data-lucide="chevron-right" class="w-4.5 h-4.5"></i>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== NEW eBPF SECURITY CONTROL CENTER TERMINAL TAB ==================== -->
+    <div id="tab-terminal-content" class="tab-content space-y-8 animate-fadeIn hidden">
+      <div class="border-b border-slate-200 dark:border-white/5 pb-5">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-mono tracking-wider uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold mb-3">
+          <span>Security Sandbox & Observability Control</span>
+        </div>
+        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 break-keep">
+          eBPF 커널 실시간 위협 관측 및 <span class="text-emerald-600 dark:text-emerald-400">통제 관제 센터</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 font-semibold">
+          커널 가상화 환경에 로드된 eBPF 프로브의 상태를 실시간 모니터링하고, 가상 해킹 트리거 버튼을 눌러 ML 식별 및 SIGKILL 강제 종료 차단을 직접 시각화 검증해 보세요.
+        </p>
+      </div>
+
+      <!-- NEWLY ADDED REAL-TIME METRICS STATUS PANEL ROW -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-white/5 flex items-center space-x-3 shadow-sm dark:shadow-none">
+          <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+          <div>
+            <div class="text-[9px] text-slate-400 dark:text-slate-500 font-bold uppercase font-mono tracking-wider">Agent Status</div>
+            <div class="text-xs sm:text-sm font-extrabold text-emerald-600 dark:text-emerald-400 tracking-tight">ACTIVE STATUS</div>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-white/5 flex items-center space-x-3 shadow-sm dark:shadow-none">
+          <div class="p-2.5 rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+          <div>
+            <div class="text-[9px] text-slate-400 dark:text-slate-500 font-bold uppercase font-mono tracking-wider">eBPF CPU Load</div>
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100 font-mono">0.02% (Ultra Low)</div>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-white/5 flex items-center space-x-3 shadow-sm dark:shadow-none">
+          <div class="p-2.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"><i data-lucide="database" class="w-5 h-5"></i></div>
+          <div>
+            <div class="text-[9px] text-slate-400 dark:text-slate-500 font-bold uppercase font-mono tracking-wider">Ring Buffer Usage</div>
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100 font-mono" id="ring-buffer-val">12%</div>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-white/5 flex items-center space-x-3 shadow-sm dark:shadow-none">
+          <div class="p-2.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400"><i data-lucide="shield-alert" class="w-5 h-5"></i></div>
+          <div>
+            <div class="text-[9px] text-slate-400 dark:text-slate-500 font-bold uppercase font-mono tracking-wider">Blocked Exploits</div>
+            <div class="text-xs sm:text-sm font-extrabold text-rose-600 dark:text-rose-400 font-mono" id="blocked-count-val">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEWLY ADDED INTERACTIVE ATTACK RANGE PANEL -->
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm dark:shadow-none space-y-4">
+        <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center space-x-1.5">
+          <i data-lucide="swords" class="w-4 h-4 text-rose-500 animate-bounce"></i>
+          <span>Interactive Cyber Attack Range (가상 위협 차단 시뮬레이션 사격장)</span>
+        </h3>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button onclick="triggerAttack('dirty_cow')" class="min-h-[46px] px-4 py-2.5 bg-rose-600 hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-600 text-white text-xs font-bold rounded-xl flex items-center justify-center space-x-2 shadow-md hover:shadow-lg transition-all transform active:scale-95 tactile-btn">
+            <i data-lucide="flame" class="w-4 h-4 animate-pulse"></i>
+            <span>Dirty COW (권한 상승)</span>
+          </button>
+          <button onclick="triggerAttack('heap_spray')" class="min-h-[46px] px-4 py-2.5 bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-600 text-white text-xs font-bold rounded-xl flex items-center justify-center space-x-2 shadow-md hover:shadow-lg transition-all transform active:scale-95 tactile-btn">
+            <i data-lucide="droplet" class="w-4 h-4"></i>
+            <span>Heap Spraying (쉘코드 주입)</span>
+          </button>
+          <button onclick="triggerAttack('oob')" class="min-h-[46px] px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-xs font-bold rounded-xl flex items-center justify-center space-x-2 shadow-md hover:shadow-lg transition-all transform active:scale-95 tactile-btn">
+            <i data-lucide="unplug" class="w-4 h-4"></i>
+            <span>OOB Write (메모리 경계 파괴)</span>
+          </button>
+          <button onclick="triggerAttack('normal')" class="min-h-[46px] px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white text-xs font-bold rounded-xl flex items-center justify-center space-x-2 shadow-md hover:shadow-lg transition-all transform active:scale-95 tactile-btn">
+            <i data-lucide="activity" class="w-4 h-4"></i>
+            <span>정상 시스템 트래픽 시뮬레이션</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MAIN SANDBOX WORKSPACE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-bold flex items-center space-x-2 text-brand-600 dark:text-brand-500">
+              <i data-lucide="terminal" class="w-4.5 h-4.5"></i>
+              <span>Developer Sandbox Terminal</span>
+            </h3>
+            <button onclick="clearTerminal()" class="text-[10px] font-mono font-bold px-2.5 py-1.5 rounded border border-slate-300 dark:border-white/5 bg-slate-100 dark:bg-slate-950 hover:bg-slate-200 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 transition-all tactile-btn">
+              Reset CLI
+            </button>
+          </div>
+
+          <!-- Sandbox Display Frame -->
+          <div class="rounded-xl border border-slate-300 dark:border-white/5 shadow-2xl overflow-hidden bg-slate-950">
+            <!-- Header bar -->
+            <div class="px-4 py-2 border-b border-slate-800 dark:border-white/5 bg-slate-900/80 flex items-center space-x-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block animate-pulse"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-500 inline-block"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span>
+              <span class="text-[10px] font-mono ml-2 text-slate-500 font-bold">shell@iamywl-node1:~</span>
+            </div>
+
+            <!-- Terminal Area -->
+            <div id="terminal-history" class="p-4 h-96 overflow-y-auto font-mono text-[11px] sm:text-xs space-y-2 select-text text-slate-200 bg-slate-950">
+              <div class="text-slate-400 font-bold">System initialized. Welcome to iamywl Kernel Security Portfolio CLI v1.2.0.</div>
+              <div class="text-slate-500 font-medium">Type "help" to view available system commands.</div>
+            </div>
+
+            <!-- Terminal Form -->
+            <form id="terminal-form" onsubmit="executeTerminalCommand(event)" class="border-t border-slate-800 flex items-center p-3 bg-slate-950">
+              <span class="text-brand-500 font-mono font-bold mr-2 text-xs">$</span>
+              <input id="terminal-input" type="text" autocomplete="off" placeholder="Type 'help'..." class="bg-transparent focus:outline-none flex-grow text-xs font-mono text-slate-100 placeholder-slate-600" />
+            </form>
+          </div>
+
+          <!-- Helper Tips -->
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-white/5 text-xs font-medium space-y-1.5 bg-slate-100/50 dark:bg-white/[0.01] text-slate-600 dark:text-slate-400">
+            <strong class="text-slate-900 dark:text-slate-200 font-bold">💡 터미널 조작 가이드:</strong>
+            <ul class="list-disc list-inside space-y-1 pl-1 text-[11px] font-semibold leading-relaxed">
+              <li><code class="text-brand-600 dark:text-brand-400 bg-brand-500/10 px-1 py-0.5 rounded font-mono font-bold">ebpf-run</code>을 타이핑하면 실시간 수집 스트림이 가동됩니다.</li>
+              <li><code class="text-brand-600 dark:text-brand-400 bg-brand-500/10 px-1 py-0.5 rounded font-mono font-bold">sysinfo</code>를 통해 커널 OS 아키텍처 환경 메타를 로드합니다.</li>
+              <li>상단 사격장 패널을 클릭하면 정밀 차단 매커니즘이 스트리밍에 가시화됩니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-600 dark:text-emerald-400">eBPF Real-time Threat Analysis Stream</h3>
+            
+            <div class="flex space-x-2">
+              <button id="btn-trace-start" onclick="toggleTraceStream(true)" class="min-h-[38px] px-3.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg text-xs font-bold font-mono tactile-btn">START</button>
+              <button id="btn-trace-stop" onclick="toggleTraceStream(false)" disabled class="min-h-[38px] px-3.5 border border-slate-300 dark:border-slate-800 text-slate-400 dark:text-slate-500 rounded-lg text-xs font-bold font-mono cursor-not-allowed">PAUSE</button>
+            </div>
+          </div>
+
+          <!-- NEW REAL-TIME AUDIT NOTIFICATION BANNER -->
+          <div id="sim-alert-banner" class="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 flex items-center justify-between transition-all duration-300 shadow-sm">
+            <div class="flex items-center space-x-3">
+              <div id="sim-alert-icon" class="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold uppercase font-mono" id="sim-alert-title">SYSTEM SECURE</div>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold" id="sim-alert-desc">eBPF Real-time mitigations standing guard.</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-mono font-bold animate-pulse text-emerald-600 dark:text-emerald-400" id="sim-alert-status">GUARD ACTIVE</span>
+          </div>
+
+          <!-- Log Box Container -->
+          <div class="rounded-xl border border-slate-300 dark:border-white/5 overflow-hidden shadow-2xl bg-slate-950">
+            <div id="trace-log-stream" class="p-4 h-[350px] overflow-y-auto font-mono text-[11px] space-y-2 bg-slate-950/60 text-slate-400">
+              <div class="flex flex-col items-center justify-center h-full text-slate-500 space-y-2 py-20 text-center">
+                <i data-lucide="zap" class="w-8 h-8 text-brand-600 dark:text-brand-500 animate-bounce"></i>
+                <span class="max-w-xs text-xs px-4 font-bold break-keep">
+                  트레이서가 대기 중입니다. 상단 사격장 공격 단추를 클릭하거나 START 버튼을 누르면 정교한 시뮬레이션 로그가 동적으로 렌더링됩니다.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metrics bar -->
+          <div class="flex items-center justify-between text-[11px] text-slate-500 font-mono font-bold">
+            <span>Buffer status: <span id="log-count-val">0</span>/100 logs</span>
+            <span id="streaming-badge" class="hidden items-center space-x-1.5 text-emerald-600 dark:text-emerald-400 font-bold">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-ping"></span>
+              <span>STREAMING</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CONTACT TAB ==================== -->
+    <div id="tab-contact-content" class="tab-content space-y-12 animate-fadeIn max-w-4xl mx-auto hidden">
+      <div class="border-b border-slate-200 dark:border-white/5 pb-5 text-center">
+        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 break-keep">
+          보안 탐지 패러다임을 함께 혁신할 <span class="text-brand-600 dark:text-brand-450">연구 제안 및 파트너십</span>을 기다립니다
+        </h2>
+      </div>
+
+      <div class="p-6 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-100/50 dark:bg-slate-900/60 max-w-xl mx-auto space-y-4 font-semibold font-bold">
+        <div class="flex items-center space-x-3 text-sm">
+          <div class="p-2.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 text-brand-600"><i data-lucide="mail" class="w-5 h-5"></i></div>
+          <div><span class="text-[10px] text-slate-500 block font-mono font-bold font-semibold">EMAIL CONTACT</span><a href="mailto:ywl.kernel@gmail.com" class="font-bold text-slate-700 dark:text-slate-300 font-mono">ywl.kernel@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-white/5 py-12 bg-slate-100/50 dark:bg-slate-950/40 text-slate-500 text-center text-xs font-mono font-bold">
+    © 2026 iamywl Systems Security Lab. All rights reserved.
+  </footer>
+
+  <script>
+    // Tab List routing declaration
+    const navIds = ['home', 'projects', 'hobbies', 'terminal', 'contact'];
+
+    function switchTab(tabId) {
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(el => el.classList.add('hidden'));
+
+      const targetContent = document.getElementById(`tab-${tabId}-content`);
+      if (targetContent) targetContent.classList.remove('hidden');
+
+      navIds.forEach(id => {
+        const btn = document.getElementById(`nav-${id}`);
+        if (btn) btn.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5";
+        const mob = document.getElementById(`mob-${id}`);
+        if (mob) mob.className = "flex flex-col items-center justify-center min-h-[48px] rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all tactile-btn";
+      });
+
+      const activeBtn = document.getElementById(`nav-${tabId}`);
+      if (activeBtn) activeBtn.className = "px-3.5 py-2 rounded-lg text-sm font-bold transition-colors text-brand-600 dark:text-brand-500 bg-brand-500/10";
+      
+      const activeMob = document.getElementById(`mob-${tabId}`);
+      if (activeMob) activeMob.className = "flex flex-col items-center justify-center min-h-[48px] rounded-xl text-brand-600 dark:text-brand-500 bg-brand-500/10 transition-all tactile-btn";
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // PPT SLIDER CONFIGURATION FOR HOBBIES
+    let currentHobbySlide = 0;
+    const totalHobbySlides = 9;
+    const slideTags = [
+      "YOUTUBE MUSIC: FAVORITE INDIE GENRE",
+      "YOUTUBE MUSIC: EXCLUSIVE SELECTIONS",
+      "COL_BAND: SOUND OF FRESH YOUTH",
+      "TRAVEL LOG: SILENT MIND EMPTYING",
+      "OTAKU LIFE: ANIMATION FANATICISM",
+      "AUTOMOTIVE: HIGH PERFORMANCE ATTRIBUTE",
+      "DRIVING IGNITION: REAL SPORT FORCE",
+      "SAMSUNG LIONS: HOME ARENA SUNG",
+      "THEATER AUDIENCE: STAGE IMMERSION"
+    ];
+
+    // DYNAMIC IMAGE ASPECT RATIO ADAPTER (EXPANDED TO CHIMEMATIC METADATA PROPORTIONS)
+    function detectAndClassifyAspect(imgElement) {
+      const wrapper = imgElement.closest('.img-wrapper');
+      if (!wrapper) return;
+      
+      const width = imgElement.naturalWidth;
+      const height = imgElement.naturalHeight;
+      const ratio = width / height;
+
+      const badge = document.getElementById('aspect-ratio-badge');
+
+      if (ratio > 1.25) {
+        // Landscape Image detection (Highly scaled for maximum visibility)
+        wrapper.classList.remove('aspect-[4/7]', 'aspect-[4/5.3]', 'max-w-[240px]', 'max-w-[320px]', 'max-w-[380px]');
+        wrapper.classList.add('aspect-[16/10]', 'max-w-2xl', 'w-full');
+        if (badge) badge.innerText = `DETECTOR: LANDSCAPE (${width}x${height})`;
+      } else {
+        // Portrait / Square Image detection (Expanded portrait limits to max 380px)
+        wrapper.classList.remove('aspect-[16/10]', 'max-w-2xl');
+        wrapper.classList.add('aspect-[4/7]', 'max-w-[380px]', 'w-full');
+        if (badge) badge.innerText = `DETECTOR: PORTRAIT (${width}x${height})`;
+      }
+    }
+
+    function initSliderDots() {
+      const container = document.getElementById('ppt-dots-container');
+      container.innerHTML = '';
+      for(let i=0; i<totalHobbySlides; i++) {
+        const btn = document.createElement('button');
+        btn.id = `ppt-dot-${i}`;
+        btn.onclick = () => slideHobbyTo(i);
+        btn.className = i === 0 ? "w-3 h-3 rounded-full bg-brand-600 transition-all tactile-btn" : "w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-800 transition-all tactile-btn";
+        btn.setAttribute('aria-label', `Slide ${i+1}`);
+        container.appendChild(btn);
+      }
+    }
+
+    function showHobbySlide(index) {
+      if (index < 0) index = totalHobbySlides - 1;
+      if (index >= totalHobbySlides) index = 0;
+      currentHobbySlide = index;
+
+      document.querySelectorAll('.hobby-slide').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`hobby-slide-${currentHobbySlide}`);
+      if (target) target.classList.remove('hidden');
+
+      document.getElementById('ppt-slide-tag').innerText = slideTags[currentHobbySlide];
+      document.getElementById('ppt-slide-index').innerText = `0${currentHobbySlide + 1} / 0${totalHobbySlides}`;
+
+      for (let i = 0; i < totalHobbySlides; i++) {
+        const dot = document.getElementById(`ppt-dot-${i}`);
+        if (dot) {
+          dot.className = i === currentHobbySlide ? "w-3 h-3 rounded-full bg-brand-600 transition-all tactile-btn" : "w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-800 transition-all tactile-btn";
+        }
+      }
+
+      // Re-trigger aspect-ratio detector badge for loaded slides
+      if (target) {
+        const activeImg = target.querySelector('img');
+        if (activeImg && activeImg.complete) {
+          detectAndClassifyAspect(activeImg);
+        }
+      }
+    }
+
+    function nextHobbySlide() { showHobbySlide(currentHobbySlide + 1); }
+    function prevHobbySlide() { showHobbySlide(currentHobbySlide - 1); }
+    function slideHobbyTo(index) { showHobbySlide(index); }
+
+    // VECTOR GRAPHIC MOCK DECORATORS FOR MISSING PHOTOS
+    const svgMusicGenre = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="420" viewBox="0 0 240 420"><rect width="100%" height="100%" fill="%234c1d95"/><text x="20" y="50" fill="%23c084fc" font-family="monospace" font-size="11" font-weight="bold">YOUTUBE MUSIC</text><text x="20" y="160" fill="%23f97316" font-family="monospace" font-size="44" font-weight="900">35%</text><text x="20" y="210" fill="%23ffffff" font-family="sans-serif" font-size="14" font-weight="bold">한국 인디/포크</text></svg>`;
+    const svgMusicArtist = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="420" viewBox="0 0 240 420"><rect width="100%" height="100%" fill="%239d174d"/><text x="20" y="50" fill="%23f472b6" font-family="monospace" font-size="11" font-weight="bold">YOUTUBE MUSIC</text><text x="20" y="160" fill="%23ffffff" font-family="sans-serif" font-size="28" font-weight="900">neu mix</text></svg>`;
+    
+    function handleMusicImageError(img, type) { img.src = type === 'genre' ? svgMusicGenre : svgMusicArtist; }
+    function handleBaseballImageError(img, type) {
+      img.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320"><rect width="100%" height="100%" fill="%231e3a8a"/><text x="20" y="50" fill="%2360a5fa" font-family="sans-serif" font-size="14" font-weight="bold">Lions Base</text></svg>`;
+    }
+    
+    function handleFallbackBand(img) {
+      img.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="420" viewBox="0 0 240 420"><rect width="100%" height="100%" fill="%231e1b4b"/><text x="20" y="50" fill="%23818cf8" font-family="sans-serif" font-size="12" font-weight="bold">College Band Club</text></svg>`;
+    }
+    function handleFallbackTravel(img, opt) {
+      img.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="160" viewBox="0 0 120 160"><rect width="100%" height="100%" fill="%230f172a"/><text x="10" y="30" fill="%23a8a29e" font-family="sans-serif" font-size="10" font-weight="bold">Travel: ${opt}</text></svg>`;
+    }
+    function handleFallbackAnime(img, char) {
+      img.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="160" viewBox="0 0 120 160"><rect width="100%" height="100%" fill="%231c1917"/><text x="10" y="30" fill="%23ea580c" font-family="sans-serif" font-size="10" font-weight="bold">Anime: ${char}</text></svg>`;
+    }
+    function handleFallbackCar(img, target) {
+      img.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="420" viewBox="0 0 240 420"><rect width="100%" height="100%" fill="%23451a03"/><text x="20" y="50" fill="%23f59e0b" font-family="sans-serif" font-size="12" font-weight="bold">${target}</text></svg>`;
+    }
+    function handleFallbackBaseball(img, tag) {
+      img.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="130" viewBox="0 0 100 130"><rect width="100%" height="100%" fill="%231e40af"/><text x="10" y="25" fill="%2393c5fd" font-family="sans-serif" font-size="8" font-weight="bold">Base: ${tag}</text></svg>`;
+    }
+    function handleFallbackTheater(img, order) {
+      img.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="160" viewBox="0 0 120 160"><rect width="100%" height="100%" fill="%23064e3b"/><text x="10" y="30" fill="%2334d399" font-family="sans-serif" font-size="10" font-weight="bold">Theater ${order}</text></svg>`;
+    }
+
+    // MOCK TRACK PLAYING SYSTEM
+    const tracklist = [
+      { title: "너의 생각", artist: "신지훈", genre: "한국 인디/포크", dur: "3:42", lenSec: 222 },
+      { title: "시간의 지평선", artist: "윤하", genre: "한국 얼터너티브 록", dur: "5:01", lenSec: 301 }
+    ];
+    let curTrackIdx = 0, isPlaying = false, playTimerInterval = null, trackProgressSec = 0;
+
+    function toggleMockPlayer() {
+      const btn = document.getElementById('player-btn-toggle');
+      const badge = document.getElementById('player-status-badge');
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        if (btn) btn.innerText = "일시정지";
+        if (badge) badge.innerText = "PLAYING";
+        playTimerInterval = setInterval(() => {
+          trackProgressSec++;
+          const curTrack = tracklist[curTrackIdx];
+          if (trackProgressSec >= curTrack.lenSec) nextTrack(); else updatePlayerUI();
+        }, 1000);
+      } else {
+        clearInterval(playTimerInterval);
+        if (btn) btn.innerText = "재생하기";
+        if (badge) badge.innerText = "STANDBY";
+      }
+    }
+    function nextTrack() {
+      trackProgressSec = 0; curTrackIdx = (curTrackIdx + 1) % tracklist.length;
+      updateTrackMeta(); if (isPlaying) updatePlayerUI(); else toggleMockPlayer();
+    }
+    
+    // SAFE DOM DECORATORS WITH NULL GUARDS
+    function updateTrackMeta() {
+      const track = tracklist[curTrackIdx];
+      const titleEl = document.getElementById('player-title');
+      const artistEl = document.getElementById('player-artist');
+      const durEl = document.getElementById('player-timer-dur');
+      const idxEl = document.getElementById('player-index-indicator');
+
+      if (titleEl) titleEl.innerText = track.title;
+      if (artistEl) artistEl.innerHTML = `${track.artist} · <span class="text-purple-600 font-bold">${track.genre}</span>`;
+      if (durEl) durEl.innerText = track.dur;
+      if (idxEl) idxEl.innerText = `${curTrackIdx + 1} / ${tracklist.length}`;
+    }
+    
+    function updatePlayerUI() {
+      const track = tracklist[curTrackIdx];
+      const percent = (trackProgressSec / track.lenSec) * 100;
+      const progressEl = document.getElementById('player-progress-bar');
+      const timerCurEl = document.getElementById('player-timer-cur');
+
+      if (progressEl) progressEl.style.width = `${percent}%`;
+      const mins = Math.floor(trackProgressSec / 60), secs = trackProgressSec % 60;
+      if (timerCurEl) timerCurEl.innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    // INTERACTIVE CYBER ATTACK RANGE CONTROLLER
+    let exploitBlocks = 0;
+    
+    function triggerAttack(type) {
+      // Auto-boot raw system log stream
+      toggleTraceStream(true);
+      
+      const banner = document.getElementById('sim-alert-banner');
+      const iconContainer = document.getElementById('sim-alert-icon');
+      const title = document.getElementById('sim-alert-title');
+      const desc = document.getElementById('sim-alert-desc');
+      const status = document.getElementById('sim-alert-status');
+      const ringBufferEl = document.getElementById('ring-buffer-val');
+
+      if (!banner) return;
+
+      // Spike buffer metrics simulation
+      if (ringBufferEl) {
+        ringBufferEl.innerText = `${Math.floor(Math.random() * 20) + 75}%`;
+      }
+
+      if (type === 'normal') {
+        // Restore calm secure green banner
+        banner.className = "p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 flex items-center justify-between transition-all duration-300 shadow-sm";
+        if (iconContainer) iconContainer.innerHTML = '<i data-lucide="shield-check" class="w-5 h-5"></i>';
+        if (title) title.innerText = "SYSTEM SECURE";
+        if (desc) desc.innerText = "eBPF Agent handling safe ordinary process metrics.";
+        if (status) {
+          status.innerText = "GUARD ACTIVE";
+          status.className = "text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400";
+        }
+        lucide.createIcons();
+
+        appendExploitLog('NORMAL', 'sys_enter_read', 'PID: 9021 | Proc: nginx | Checked local /api/health with low latency.');
+        return;
+      }
+
+      // Increment exploit mitigations counter
+      exploitBlocks++;
+      const blockedEl = document.getElementById('blocked-count-val');
+      if (blockedEl) blockedEl.innerText = exploitBlocks;
+
+      // Alert UI flashing red transition
+      banner.className = "p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-between transition-all duration-300 shadow-sm animate-pulse";
+      if (iconContainer) iconContainer.innerHTML = '<i data-lucide="shield-alert" class="w-5 h-5"></i>';
+      if (status) {
+        status.innerText = "BLOCKED";
+        status.className = "text-[10px] font-mono font-bold text-rose-600 dark:text-rose-400";
+      }
+
+      let syscall = '';
+      let attackName = '';
+      let details = '';
+
+      if (type === 'dirty_cow') {
+        syscall = 'sys_enter_ptrace';
+        attackName = 'Dirty COW Kernel Privilege Escalation';
+        if (title) title.innerText = "MITIGATED: DIRTY COW";
+        if (desc) desc.innerText = "COW race condition exploit caught inside sys_ptrace hook.";
+        details = "dirty_cow_elf (PID: 14022) -> Attempting memory copy write bypass on read-only page.";
+      } else if (type === 'heap_spray') {
+        syscall = 'sys_enter_mprotect';
+        attackName = 'Heap Spray Shellcode Execution';
+        if (title) title.innerText = "MITIGATED: HEAP SPRAY";
+        if (desc) desc.innerText = "PROT_EXEC memory permission request rejected by ML Classifier.";
+        details = "heap_sh (PID: 14035) -> Triggered anomalously repetitive executable segment mapping.";
+      } else if (type === 'oob') {
+        syscall = 'sys_enter_write';
+        attackName = 'Out-of-Bounds Boundary Overflow';
+        if (title) title.innerText = "MITIGATED: OOB EXPLOIT";
+        if (desc) desc.innerText = "Out-Of-Bounds kernel buffer overwrite locked down.";
+        details = "oob_writer (PID: 14099) -> Attempting payload dump exceeding boundaries.";
+      }
+
+      lucide.createIcons();
+
+      // Millisecond step audit logging sequence
+      appendExploitLog('PROBE', syscall, `[INTERCEPT] raw_syscalls: Caught process matching ${attackName} signature.`, 'danger');
+      
+      setTimeout(() => {
+        appendExploitLog('VECTOR', syscall, `[ML EXTRACTOR] Features synthesized. Syscall sequence frequency delta: High.`, 'danger');
+      }, 200);
+      
+      setTimeout(() => {
+        appendExploitLog('CLASSIFY', syscall, `[XGBOOST] Confidence score: 0.98. Class: ATTEMPT_MALICIOUS.`, 'danger');
+      }, 450);
+      
+      setTimeout(() => {
+        appendExploitLog('ENFORCE', syscall, `[MITIGATION] Sending SIGKILL to threat PID. Blocked raw system write instruction.`, 'danger');
+      }, 700);
+
+      setTimeout(() => {
+        appendExploitLog('RESULT', syscall, `[NEUTRALIZED] System integrity protected in 0.02ms.`, 'success');
+        if (ringBufferEl) ringBufferEl.innerText = '14%';
+      }, 950);
+    }
+
+    function appendExploitLog(phase, syscall, detail, logType) {
+      const streamContainer = document.getElementById('trace-log-stream');
+      if (!streamContainer) return;
+      
+      if (logsArray.length === 0) {
+        streamContainer.innerHTML = '';
+      }
+      
+      const time = new Date().toISOString().split('T')[1].substring(0, 12);
+      const log = { time, syscall, detail: `[${phase}] ${detail}`, type: logType };
+      logsArray.push(log);
+      
+      if (logsArray.length > 100) logsArray.shift();
+      renderNewLog(log);
+    }
+
+    // TERMINAL INTERACTION SIMULATOR
+    let ebpfInterval = null, traceActive = false;
+    function writeToTerminal(text, type = 'info') {
+      const term = document.getElementById('terminal-history');
+      if (!term) return;
+      const div = document.createElement('div');
+      div.className = "leading-relaxed whitespace-pre-wrap font-semibold " + (type === 'input' ? "text-brand-500 font-bold" : type === 'success' ? "text-emerald-400" : "text-slate-300");
+      div.innerText = text; term.appendChild(div); term.scrollTop = term.scrollHeight;
+    }
+    function clearTerminal() { 
+      const term = document.getElementById('terminal-history');
+      if (term) term.innerHTML = '<div class="text-slate-400 font-bold">Consoles clean.</div>'; 
+    }
+    function executeTerminalCommand(e) {
+      e.preventDefault(); const el = document.getElementById('terminal-input'); if(!el) return;
+      const cmd = el.value.trim().toLowerCase(); if (!cmd) return;
+      writeToTerminal(`$ ${el.value}`, 'input'); el.value = '';
+      if(cmd === 'help') { writeToTerminal('commands: about, skills, projects, ebpf-run, clear', 'muted'); }
+      else if(cmd === 'ebpf-run') { toggleTraceStream(true); }
+      else if(cmd === 'clear') { clearTerminal(); }
+      else { writeToTerminal('unknown command.', 'muted'); }
+    }
+    
+    function toggleTraceStream(run) {
+      const badge = document.getElementById('streaming-badge');
+      const btnStart = document.getElementById('btn-trace-start');
+      const btnStop = document.getElementById('btn-trace-stop');
+
+      if(run) {
+        if(traceActive) return; traceActive = true;
+        if(badge) { badge.classList.remove('hidden'); badge.classList.add('inline-flex'); }
+        if(btnStart) {
+          btnStart.disabled = true;
+          btnStart.className = "min-h-[38px] px-3.5 border border-slate-300 dark:border-slate-800 text-slate-400 dark:text-slate-500 rounded-lg text-xs font-bold font-mono cursor-not-allowed";
+        }
+        if(btnStop) {
+          btnStop.disabled = false;
+          btnStop.className = "min-h-[38px] px-3.5 border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-lg text-xs font-bold font-mono tactile-btn";
+        }
+        writeToTerminal('[SUCCESS] eBPF trace active. Intercepting sys_enter...', 'success');
+        ebpfInterval = setInterval(() => {
+          const streamContainer = document.getElementById('trace-log-stream');
+          if(logsArray.length===0 && streamContainer) streamContainer.innerHTML='';
+          
+          const time = new Date().toISOString().split('T')[1].substring(0, 12);
+          const randSyscalls = ['sys_enter_read', 'sys_enter_write', 'sys_enter_openat', 'sys_enter_mmap'];
+          const syscall = randSyscalls[Math.floor(Math.random() * randSyscalls.length)];
+          const log = { 
+            time, 
+            syscall, 
+            detail: `[MONITOR] Mapped syscall parameters smoothly. No threshold violations.`, 
+            type: 'info' 
+          };
+          logsArray.push(log);
+          if (logsArray.length > 100) logsArray.shift();
+          renderNewLog(log);
+          
+          const valEl = document.getElementById('log-count-val');
+          if (valEl) valEl.innerText = logsArray.length;
+        }, 1100);
+      } else {
+        if(!traceActive) return;
+        traceActive = false; 
+        if(badge) { badge.classList.remove('inline-flex'); badge.classList.add('hidden'); }
+        if(btnStop) {
+          btnStop.disabled = true;
+          btnStop.className = "min-h-[38px] px-3.5 border border-slate-300 dark:border-slate-800 text-slate-400 dark:text-slate-500 rounded-lg text-xs font-bold font-mono cursor-not-allowed";
+        }
+        if(btnStart) {
+          btnStart.disabled = false;
+          btnStart.className = "min-h-[38px] px-3.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg text-xs font-bold font-mono tactile-btn";
+        }
+        clearInterval(ebpfInterval);
+      }
+    }
+
+    function renderNewLog(log) {
+      const streamContainer = document.getElementById('trace-log-stream');
+      if (!streamContainer) return;
+      
+      const div = document.createElement('div');
+      div.className = `p-2.5 rounded-lg border text-[11px] transition-all animate-fadeIn font-semibold `;
+      if (log.type === 'danger') {
+        div.className += 'bg-red-500/15 border-red-500/25 text-red-600 dark:text-red-400 font-bold';
+      } else if (log.type === 'success') {
+        div.className += 'bg-emerald-500/10 border-emerald-500/20 text-slate-800 dark:text-slate-300';
+      } else {
+        div.className += 'bg-slate-900 border-white/5 text-slate-400';
+      }
+
+      div.innerHTML = `
+        <div class="flex justify-between font-bold text-[10px] mb-1">
+          <span class="text-slate-500">[${log.time}]</span>
+          <span class="${log.type === 'danger' ? 'text-red-600 dark:text-red-400' : 'text-brand-600 dark:text-brand-500'} font-mono">${log.syscall}</span>
+        </div>
+        <div class="break-all font-mono">${log.detail}</div>
+      `;
+
+      streamContainer.appendChild(div);
+      streamContainer.scrollTop = streamContainer.scrollHeight;
+    }
+
+    // Light Theme baseline system init on boot
+    let isDark = false;
+    document.documentElement.classList.remove('dark');
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      isDark = !isDark;
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        document.body.className = "bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-brand-500/30 overflow-x-hidden antialiased transition-colors duration-200";
+        document.getElementById('sunIcon').classList.add('hidden'); document.getElementById('moonIcon').classList.remove('hidden');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.body.className = "bg-slate-50 text-slate-900 min-h-screen font-sans selection:bg-brand-500/30 overflow-x-hidden antialiased transition-colors duration-200";
+        document.getElementById('moonIcon').classList.add('hidden'); document.getElementById('sunIcon').classList.remove('hidden');
+      }
+    });
+
+    window.onload = function() {
+      lucide.createIcons(); initSliderDots(); showHobbySlide(0); updateTrackMeta();
+    }
+  </script>
+</body>
+</html>
